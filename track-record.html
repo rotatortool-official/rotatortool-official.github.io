@@ -471,6 +471,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-ink);outline-o
   .yt-pct{font-size:44px;}
   .grp-title{font-size:18px !important;}
 }
+/* ══ SITE PALETTE (2026-12-01, Daniel: "the unlock schedule and track record
+   should follow the same design of the website, to match the light and dark
+   theme colour palettes"). The board's 60/30/10 palettes (styles.css "DARK
+   PALETTE" + "PALETTE 60/30/10"): gold / vermilion ONLY on buttons that take
+   you somewhere; what was gold (logo, labels, lines, bars) is the text colour
+   (dark) or bottle green (light). Green/red/amber are data and stay. ══ */
+:root:not(.light){
+  --bg:#0A0C10; --bg2:#0E1117; --card:#12151C; --bg3:#12151C; --bg4:#171B24;
+  --panel-b:rgba(232,238,246,.12); --bdr:rgba(232,238,246,.07); --bdr2:rgba(232,238,246,.13);
+  --text:#E8EEF6; --muted:#7A8BA3; --dim:#A9B6C8;
+  --green:#34D399; --red:#F87171;
+  --gold:#E8EEF6; --gold2:#E8EEF6; --gold-ink:#E8EEF6; --pro:#E8EEF6;
+  --acc:#F0B429; --acc2:#F6C24A; --acc-ink:#14110A;
+  --glow-a:transparent; --glow-b:transparent;
+}
+:root.light{
+  --bg:#EFE7DA; --bg2:#E4D9C6; --card:#F8F4EC; --bg3:#F8F4EC; --bg4:#E4D9C6;
+  --panel-b:rgba(28,28,28,.16); --bdr:rgba(28,28,28,.10); --bdr2:rgba(28,28,28,.16);
+  --text:#12261F; --muted:#4E5F56; --dim:#33463D;
+  --gold:#0F372B; --gold2:#0F372B; --gold-ink:#0F372B; --pro:#0F372B;
+  --acc:#E8392B; --acc2:#F04A3C; --acc-ink:#fff;
+  --glow-a:transparent; --glow-b:transparent;
+}
+/* the gold tints that were written out as rgba: quiet lines instead */
+.exp-note,.botrec-100{border-color:var(--bdr2);background:var(--bg3);}
+.acc-grp.on,.calls-tab.on{background:var(--bg3);}
+.proof{border-color:var(--panel-b) !important;}
+.back-btn:hover{border-color:var(--bdr2);}
+/* light: the dark frame (30%), as the board's top bar */
+:root.light .topbar{background:#0F372B;
+  --text:#EFE7DA; --gold-ink:#EFE7DA; --gold:#EFE7DA; --bnb:#EFE7DA; --bdr2:rgba(255,255,255,.22); --bg3:rgba(255,255,255,.10);}
+/* 10%: the buttons */
+.cta-btn,.modal-btn:not(.secondary),#back-to-app{background:var(--acc) !important;color:var(--acc-ink) !important;border-color:var(--acc) !important;box-shadow:none !important;}
+.cta-btn:hover,.modal-btn:not(.secondary):hover,#back-to-app:hover{background:var(--acc2) !important;}
+a:focus-visible,button:focus-visible{outline-color:var(--acc);}
 </style>
 
 <!-- Umami Cloud analytics. Replace data-website-id after signup at cloud.umami.is. -->

@@ -157,3 +157,34 @@ footer p{margin:0 0 8px}
   .panel-f{padding:10px 12px 12px;}
   .meter{width:48px;}
 }
+
+/* ══ SITE PALETTE (2026-12-01, Daniel: "the unlock schedule and track record
+   should follow the same design of the website, to match the light and dark
+   theme colour palettes"). The board's 60/30/10 palettes (styles.css "DARK
+   PALETTE" and "PALETTE 60/30/10"): accent ONLY on buttons that take you
+   somewhere; titles, logo and links in the text colour (dark) or bottle green
+   (light); up/down are data and stay green/red. Telegram blue left as is. ══ */
+:root:not(.light){
+  --bg:#0A0C10; --bg2:#0E1117; --bg3:#12151C; --bg4:#171B24;
+  --bdr:rgba(232,238,246,.07); --bdr2:rgba(232,238,246,.13);
+  --text:#E8EEF6; --sub:#A9B6C8; --muted:#7A8BA3;
+  --green:#34D399; --red:#F87171;
+  --bnb:#E8EEF6; --pro:#E8EEF6; --prod:rgba(232,238,246,.05);
+  --acc:#F0B429; --acc2:#F6C24A; --acc-ink:#14110A;
+  --w005:rgba(232,238,246,.04);
+}
+:root.light{
+  --bg:#EFE7DA; --bg2:#E4D9C6; --bg3:#F8F4EC; --bg4:#E4D9C6;
+  --bdr:rgba(28,28,28,.10); --bdr2:rgba(28,28,28,.16);
+  --text:#12261F; --sub:#33463D; --muted:#4E5F56;
+  --bnb:#0F372B; --pro:#0F372B; --prod:rgba(15,55,43,.05);
+  --acc:#E8392B; --acc2:#F04A3C; --acc-ink:#fff;
+  --w005:rgba(28,28,28,.04);
+}
+/* light: the dark frame (30%), as the board's top bar */
+:root.light .top{background:#0F372B;border-bottom-color:transparent;
+  --text:#EFE7DA; --sub:rgba(239,231,218,.72); --bnb:#EFE7DA;
+  --bg3:rgba(255,255,255,.10); --bdr2:rgba(255,255,255,.18); --w005:rgba(255,255,255,.07);}
+.note{border-color:var(--bdr2);}
+.btn.board{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);}
+.btn.board:hover{background:var(--acc2);filter:none;}

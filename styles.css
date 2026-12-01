@@ -8978,3 +8978,14 @@ body.has-tabs #sec-record .rec-wip-btn{border-radius:10px;padding:8px 16px;backg
 :root:not(.light) #pro-modal #plb-go:hover{background:var(--dk-gold2) !important;}
 /* keyboard focus: a thin gold ring, no glow */
 :root:not(.light) :is(a, button):focus-visible{outline:2px solid var(--dk-gold);outline-offset:2px;}
+
+/* Dark: "Run evaluation on SOL" (the coin window's summary button) was
+   unreadable since the dark palette (2026-11-24): its card turned #12151C
+   but the old lilac rule kept the title near-black (#1d1c16). Daniel,
+   2026-12-01: "the summarise button got indistinguishable". It is the
+   coin window's main action, so it gets the gold button (accent = buttons). */
+:root:not(.light) body.has-tabs .tile-detail .td-story-go{
+  background:var(--dk-gold) !important;border-color:var(--dk-gold) !important;color:var(--dk-ink) !important;}
+:root:not(.light) body.has-tabs .tile-detail .td-story-go:hover{background:var(--dk-gold2) !important;}
+:root:not(.light) body.has-tabs .tile-detail .td-story-go .td-story-go-t{color:var(--dk-ink) !important;}
+:root:not(.light) body.has-tabs .tile-detail .td-story-go .td-story-go-s{color:rgba(20,17,10,.72) !important;}
