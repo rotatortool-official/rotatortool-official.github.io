@@ -8989,3 +8989,25 @@ body.has-tabs #sec-record .rec-wip-btn{border-radius:10px;padding:8px 16px;backg
 :root:not(.light) body.has-tabs .tile-detail .td-story-go:hover{background:var(--dk-gold2) !important;}
 :root:not(.light) body.has-tabs .tile-detail .td-story-go .td-story-go-t{color:var(--dk-ink) !important;}
 :root:not(.light) body.has-tabs .tile-detail .td-story-go .td-story-go-s{color:rgba(20,17,10,.72) !important;}
+
+/* ══ SELECTION HOP (2026-12-21, js/micro.js) ══
+   One marker per tab row slides to the tab you pick. The class .hop is set by
+   the script, so without it every tab keeps its own marker. */
+.hop{position:relative;}
+.hop > .hop-mark{position:absolute;pointer-events:none;box-sizing:border-box;z-index:0;}
+.hop > :not(.hop-mark){position:relative;z-index:1;}
+.btabs.hop .btab.on::after{display:none;}
+.btabs.hop > .hop-mark::after{content:'';position:absolute;left:13px;right:13px;bottom:-6px;height:2px;border-radius:2px;background:var(--bnb);}
+.liq-tabs.hop .liq-tab.on{background:none;box-shadow:none;}
+.liq-tabs.hop > .hop-mark{background:var(--bg4);border-radius:5px;box-shadow:inset 0 0 0 1px var(--bdr2);}
+.etf-tabs.hop .etf-tab.on{background:none;border-color:transparent;}
+.etf-tabs.hop > .hop-mark{background:var(--ad);border:1px solid var(--amber);border-radius:6px;}
+
+/* ══ PLUS TO CROSS (2026-12-21) ══
+   The coin window's folding parts: + when closed, x when open. Two bars drawn
+   in the title's own colour; the full breakdown still shows no mark. */
+.td-fold > summary::before{content:'';flex:none;width:11px;height:11px;margin-right:9px;
+  background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat;
+  transition:transform .26s cubic-bezier(.3,.8,.3,1);}
+.td-fold[open] > summary::before{transform:rotate(135deg);}
+@media (prefers-reduced-motion:reduce){.td-fold > summary::before{transition:none;}}
