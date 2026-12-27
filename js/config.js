@@ -829,7 +829,9 @@ var PRO_PLANS = [
    not this. Change the bands here and in the score explainer
    (index.html .score-explain) together. */
 var SCORE_HI = 65, SCORE_MD = 40;
-function scoreBand(s) { return s >= SCORE_HI ? 'hi' : s >= SCORE_MD ? 'md' : 'lo'; }
+/* A score that is not open to this visitor is null (js/pro-gate.js). It
+   has no band and no colour: null must never read as a low score. */
+function scoreBand(s) { return typeof s !== 'number' || isNaN(s) ? 'na' : s >= SCORE_HI ? 'hi' : s >= SCORE_MD ? 'md' : 'lo'; }
 /* The colour itself is a 14-step heat scale since 2026-10-29 (Daniel:
    "update the colour of the score across the entire web page", after the
    score line on the Insight indicator got it): the same three bands, with
@@ -850,4 +852,4 @@ function scoreHeat(s) {
   return H[H.length - 1][1];
 }
 var _scoreMix = !!(window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red 80%, blue)'));
-function scoreColor(s) { var c = scoreHeat(s); return _scoreMix ? 'color-mix(in srgb, ' + c + ' 80%, var(--text))' : c; }
+function scoreColor(s) { if (typeof s !== 'number' || isNaN(s)) return 'var(--muted)'; var c = scoreHeat(s); return _scoreMix ? 'color-mix(in srgb, ' + c + ' 80%, var(--text))' : c; }

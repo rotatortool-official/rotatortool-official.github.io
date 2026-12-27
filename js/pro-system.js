@@ -245,6 +245,7 @@ function showProToast(head, sub, noTour) {
 
 /* ── Tier badge ──────────────────────────────────────────────── */
 function updateTierBadge() {
+  if (typeof gateNoticePro === 'function') gateNoticePro();   /* Pro just started or ended: read the paid rows again */
   var b  = document.getElementById('tier-badge');
   var pb = document.querySelector('.btn.pro-btn');
   var count = getReferralProgress().joined;
@@ -987,8 +988,8 @@ function _showProRequestPending(msg) {
 /* ── Pro feature gates ──────────────────────────────────────── */
 function updateProGates() {
   if (typeof renderTokenUnlocks === 'function') renderTokenUnlocks();   /* unlock sizes are Pro */
-  /* Swap tool — always visible, any pair free; Pro adds the personal
-     alert on saved pairs (2026-10-11), and this hint points to it */
+  /* Swap tool: one pair free, any pair and its alert with Pro
+     (2026-12-27, promptove/180); this hint says so. */
   var swapGate = document.getElementById('swap-pro-gate');
   var swapBody = document.getElementById('ratio-section');
   if (swapGate) swapGate.style.display = 'none';   /* never show full gate */
@@ -996,6 +997,8 @@ function updateProGates() {
   /* Show/hide the Pro hint about pair alerts */
   var swapHint = document.getElementById('swap-pro-hint');
   if (swapHint) swapHint.style.display = isPro ? 'none' : 'block';
+  var pubTools = document.getElementById('rcs-publisher');   /* long articles, editions, reels */
+  if (pubTools) pubTools.hidden = !isPro;
   /* Show Pro tutorial button in settings only for Pro users */
   var proTutRow = document.getElementById('pro-tut-setting');
   if (proTutRow) proTutRow.style.display = isPro ? '' : 'none';

@@ -81,7 +81,7 @@
       g2.push({ k: 'Biggest moves', s: s, go: ['coins', 'hot', 'Coins'] });
     }
     if (d.turns && num(d.turns.up) && num(d.turns.down)) {
-      g2.push({ k: 'Turn signs', s: [[d.turns.up + ' lagging coins turning up, ' + d.turns.down + ' that ran ahead cooling', '']], go: ['coins', 'turns', 'Coins'] });
+      g2.push({ k: 'Turn signs', s: [[(d.turns.about ? 'about ' : '') + d.turns.up + ' lagging coins turning up, ' + (d.turns.about ? 'about ' : '') + d.turns.down + ' that ran ahead cooling', '']], go: ['coins', 'turns', 'Coins'] });
     }
     var L = d.liq;
     if (L && num(L.long) && num(L.short) && L.long + L.short > 0) {
@@ -182,11 +182,13 @@
     var T = d.turns;
     if (T && Array.isArray(T.up) && Array.isArray(T.down) && T.up.length + T.down.length > 0) {
       var tr = [];
-      if (T.up.length) tr.push({ k: 'Turn-up signs', s: [[T.up.length + (T.up.length === 1 ? ' coin that lagged' : ' coins that lagged') + ', such as ' + names(T.up.slice(0, 3)), '']], step: 'turns' });
-      if (T.down.length) tr.push({ k: 'Cooling signs', s: [[T.down.length + (T.down.length === 1 ? ' coin that ran ahead' : ' that ran ahead') + ', such as ' + names(T.down.slice(0, 3)), '']], step: 'turns' });
+      /* T.n: a free visit knows the counts (about) and one name each way. */
+      var nU = T.n ? T.n.up : T.up.length, nD = T.n ? T.n.down : T.down.length, ab = T.n ? 'about ' : '';
+      if (T.up.length) tr.push({ k: 'Turn-up signs', s: [[ab + nU + (nU === 1 ? ' coin that lagged' : ' coins that lagged') + ', such as ' + names(T.up.slice(0, 3)), '']], step: 'turns' });
+      if (T.down.length) tr.push({ k: 'Cooling signs', s: [[ab + nD + (nD === 1 ? ' coin that ran ahead' : ' that ran ahead') + ', such as ' + names(T.down.slice(0, 3)), '']], step: 'turns' });
       groups.push({ t: 'Coins that may be turning', rows: tr });
     }
-    var hot = [], mom = (d.mom || []).map(function (id) { return byId[id]; }).filter(function (c) { return c && num(c.score); }).slice(0, 3);
+    var hot = [], mom = (d.best || (d.mom || []).map(function (id) { return byId[id]; })).filter(function (c) { return c && num(c.score); }).slice(0, 3);
     var wst = (d.worst || []).map(function (id) { return byId[id]; }).filter(function (c) { return c && num(c.p30); }).slice(0, 3);
     if (mom.length) hot.push({ k: 'Highest scores', s: [[mom.map(function (c) { return c.sym + ' ' + Math.round(c.score); }).join(', '), '']], step: 'hot' });
     if (wst.length) {
@@ -198,7 +200,7 @@
     var scored = cs.filter(function (c) { return c && !c.isStock && !c.isStable && num(c.score); });
     var top = scored.slice().sort(function (a, b) { return b.score - a.score; })[0];
     groups.push({ t: 'Every coin', rows: [
-      { k: 'All coins', s: [[scored.length ? scored.length + ' coins ranked by the Rotator score' + (top ? ', highest ' + top.sym + ' ' + Math.round(top.score) : '') : 'every coin we score, ranked', '']], step: 'all' },
+      { k: 'All coins', s: [[d.best ? 'price and moves of every coin, with the Rotator score of the 10 biggest' : scored.length ? scored.length + ' coins ranked by the Rotator score' + (top ? ', highest ' + top.sym + ' ' + Math.round(top.score) : '') : 'every coin we score, ranked', '']], step: 'all' },
       { k: 'Record', s: [['what Rotator said before and what happened next, a test that runs until March 2027', '']], step: 'record' }] });
     return { title: 'Which coins are moving?', sum: A, sumTone: '', groups: groups, note: 'What prices did, not what they will do.' };
   }
@@ -248,9 +250,9 @@
     try {
       var R = _twScan();
       if (R && R.up && R.down && R.up.length + R.down.length > 0) {
-        turns = { up: R.up.length, down: R.down.length }; turnsAt = Date.now();
+        turns = R.free ? { up: R.n.up, down: R.n.down, about: true } : { up: R.up.length, down: R.down.length }; turnsAt = Date.now();
         var sy = function (x) { return x && x.c && x.c.sym; };
-        turnList = { up: R.up.map(sy).filter(Boolean), down: R.down.map(sy).filter(Boolean) };
+        turnList = { up: R.up.map(sy).filter(Boolean), down: R.down.map(sy).filter(Boolean), n: R.free ? R.n : null };
       }
     } catch (e) {}
   }
@@ -300,7 +302,8 @@
       scanTurns();
       /* The coins the What's hot tiles show, read from the tiles themselves. */
       var ids = function (id) { var el = $(id); return el ? [].map.call(el.querySelectorAll('.sig-tile[onclick]'), function (t) { var m = /openTileDetail\('([^']+)'/.exec(t.getAttribute('onclick') || ''); return m && m[1]; }).filter(Boolean) : []; };
-      return { coins: cs, turns: turnList, mom: ids('mom-cards'), worst: ids('worst-cards') };
+      return { coins: cs, turns: turnList, mom: ids('mom-cards'), worst: ids('worst-cards'),
+        best: typeof isPro !== 'undefined' && !isPro && typeof freeBest === 'function' ? freeBest() : null };
     }
     scanTurns();
     var liq = null;

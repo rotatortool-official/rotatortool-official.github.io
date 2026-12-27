@@ -79,12 +79,19 @@ function _liqCol(ls, a) {
 function _liqRpc(fn, body) {
   return fetch(SUPA_URL + '/rest/v1/rpc/' + fn, {
     method: 'POST',
-    headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+    headers: proHeaders({ 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' }),
     body: JSON.stringify(body)
   }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
 }
 
 function loadLiquidations(hours) {
+  /* Free: the 24-hour market total only. It comes with board_free(), which
+     writes it into _liq.rows as one row marked free (js/pro-gate.js). */
+  if (!isPro) {
+    renderLiquidations();
+    if (typeof renderDayBrief === 'function') renderDayBrief();
+    return Promise.resolve();
+  }
   if (hours) _liq.hours = hours;
   _liq.loading = true;
   renderLiquidations();
@@ -101,10 +108,10 @@ function loadLiquidations(hours) {
 }
 
 function _liqTotals(rows) {
-  var t = { long: 0, short: 0, n: 0, coins: rows.length, big: null };
+  var t = { long: 0, short: 0, n: 0, coins: rows.filter(function (r) { return !r.free; }).length, big: null };
   rows.forEach(function (r) {
     t.long += +r.long_usd || 0; t.short += +r.short_usd || 0; t.n += +r.n || 0;
-    if (!t.big || (+r.max_usd || 0) > (+t.big.max_usd || 0)) t.big = r;
+    if (!r.free && (!t.big || (+r.max_usd || 0) > (+t.big.max_usd || 0))) t.big = r;
   });
   t.all = t.long + t.short;
   return t;
@@ -152,10 +159,28 @@ function _liqBoxes(rows, top) {
   return items.filter(function (it) { return it.v > 0; }).sort(function (a, b) { return b.v - a.v; });
 }
 
+/* The free view: the day's total and its split, and what Pro adds. */
+function _liqFreeHtml(L, rows) {
+  var t = rows ? _liqTotals(rows) : null, lsh = t && t.all ? t.long / t.all * 100 : 50;
+  return '<div class="liq-free">'
+    + (t && t.all
+      ? '<div class="liq-side">'
+        + '<div class="liq-total"><span class="bf-k">' + L.total + ' · ' + L.win(24) + '</span><b>' + _liqUsd(t.all) + '</b><em>' + L.atLeast + ' · Binance</em></div>'
+        + '<div class="liq-split"><div><span class="bf-k">' + L.longs + '</span><b class="dn">' + _liqUsd(t.long) + '</b></div><div><span class="bf-k">' + L.shorts + '</span><b class="up">' + _liqUsd(t.short) + '</b></div></div>'
+        + '<div class="liq-bar"><i style="width:' + lsh.toFixed(1) + '%"></i></div>'
+        + '<div class="liq-bar-lbl"><span class="dn">' + lsh.toFixed(1) + '%</span><span class="up">' + (100 - lsh).toFixed(1) + '%</span></div></div>'
+      : '<p class="liq-empty">' + (_boardFree ? L.none : L.loading) + '</p>')
+    + proCard('Liquidations by coin', ['The map of every coin: who was forced out, longs or shorts',
+        'The last 1, 4 and 12 hours, updated every 2 minutes', 'Each coin hour by hour for 72 hours'])
+    + '</div><p class="liq-read">' + L.read + '</p><div class="etf-src">' + L.src + '</div>';
+}
+
 function renderLiquidations() {
   var box = document.getElementById('liq-body');
   if (!box) return;
   var L = _liqL(), rows = _liq.rows;
+  if (!isPro) { box.innerHTML = _liqFreeHtml(L, rows && rows[0] && rows[0].free ? rows : null); return; }
+  if (rows && rows[0] && rows[0].free) rows = null;   /* Pro just started: the full rows are on their way */
   var tabs = '<div class="liq-tabs" role="tablist">' + _LIQ_WINDOWS.map(function (h) {
     return '<button type="button" role="tab" class="liq-tab' + (h === _liq.hours ? ' on' : '') + '" aria-selected="' + (h === _liq.hours) + '" onclick="loadLiquidations(' + h + ')">' + L.win(h) + '</button>';
   }).join('') + '</div>';
@@ -238,6 +263,7 @@ window.addEventListener('resize', function () { clearTimeout(_liqFitT); _liqFitT
 
 /* ── One coin's window ─────────────────────────────────────────── */
 function openLiqCoin(symbol) {
+  if (!isPro) { openPro(); return; }
   var body = document.getElementById('liq-modal-body');
   if (!body) return;
   _liq.coin = symbol; _liq.coinRows = null;
@@ -535,7 +561,7 @@ function liqCoinCanvas(sym, rows, prices, W, H, wm, opts) {
   ctx.fillText('Source: Binance futures liquidation stream, a lower bound', 60, y + (tall ? 40 : 26));
   if (opts.square) _liqSquareBar(ctx, W, H); else shareBrandBar(ctx, W, H);
   var text = f.head + (f.sub ? ' (' + f.sub + ')' : '') + '. Longs ' + _liqUsd(f.long) + ', shorts ' + _liqUsd(f.short) + '.'
-    + '\nLive liquidations for every coin, free on Rotator → ' + ROTATOR_SHARE.link + '/?coin=' + encodeURIComponent(f.sym);
+    + '\nLiquidations on Rotator → ' + ROTATOR_SHARE.link + '/?coin=' + encodeURIComponent(f.sym);
   return { can: can, facts: f, text: text };
 }
 function shareLiqMap() {
@@ -579,7 +605,7 @@ function shareLiqCoin() {
     ctx.fillText('Source: Binance futures liquidation stream, a lower bound', 60, 520);
     shareBrandBar(ctx, W, H);
     var text = 'At least ' + _liqUsd(l24 + s24) + ' of $' + name + ' futures positions were liquidated on Binance in the last 24h: '
-      + 'longs ' + _liqUsd(l24) + ', shorts ' + _liqUsd(s24) + '.\nLive liquidations for every coin, free on Rotator → ' + ROTATOR_SHARE.link + '/?coin=' + encodeURIComponent(name);
+      + 'longs ' + _liqUsd(l24) + ', shorts ' + _liqUsd(s24) + '.\nLiquidations on Rotator → ' + ROTATOR_SHARE.link + '/?coin=' + encodeURIComponent(name);
     if (typeof _openShareCard === 'function') _openShareCard(can, name + '-LIQ', text);
   });
 }

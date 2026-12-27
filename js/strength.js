@@ -339,6 +339,11 @@ function _rsRotHtml() {
 function renderStrength() {
   var host = document.getElementById('rs-box'), L = _rsL(); if (!host) return;
   var head = '<div class="tw-hd"><span class="rs-hd">' + L.hd + '</span></div><p class="tw-sub">' + L.sub + '</p><p class="rs-what">' + L.what + '</p>';
+  if (typeof isPro === 'undefined' || !isPro) {   /* Pro since 2026-12-27 (promptove/180); nothing is read */
+    host.innerHTML = '<div class="tw-hd"><span class="rs-hd">' + L.hd + '</span></div><p class="tw-sub">' + L.sub + '</p>'
+      + proCard('Strength of every coin', ['How strong a coin is against the rest, from 0 to 100, and if that is changing', 'The coins gaining and losing strength this week', 'Each coin against Bitcoin and coins of its own size']);
+    return;
+  }
   if (!_rs.seen) { if (!host.firstChild) host.innerHTML = head + '<div class="rs-wait skel"></div>'; return; }   /* not on screen yet: read nothing */
   if (_rs.fail) { host.innerHTML = head + '<p class="rs-note">' + L.none + '</p>'; return; }
   if (!_rs.raw) { host.innerHTML = head + '<div class="rs-wait skel"></div>'; _rsLoad(); return; }

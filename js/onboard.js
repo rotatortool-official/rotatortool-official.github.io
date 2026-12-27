@@ -110,7 +110,7 @@
     if (picked.indexOf(c.id) < 0) picked.push(c.id);
     open = true;
     /* The price-strength line needs js/strength.js to read its prices now. */
-    if (typeof _rs !== 'undefined' && !_rs.seen) { _rs.seen = true; if (typeof renderStrength === 'function') renderStrength(); }
+    if (typeof isPro !== 'undefined' && isPro && typeof _rs !== 'undefined' && !_rs.seen) { _rs.seen = true; if (typeof renderStrength === 'function') renderStrength(); }
     if (typeof renderAll === 'function') renderAll(); else draw();
   }
   function drop(c) {
@@ -136,6 +136,8 @@
   function reading(c, avg7) {
     var T = L(), out = [];
     out.push((c.p7 >= 0 ? T.wkUp : T.wkDn)(c.sym, pct(c.p7, true), pct(avg7)));
+    /* Price strength and the turn sign are Pro (2026-12-27, promptove/180). */
+    if (typeof isPro === 'undefined' || !isPro) return card(c, out);
     var o = (typeof _rs !== 'undefined' && _rs.by) ? _rs.by[c.sym] : null;
     if (o) out.push(T.ps('<b>' + o.s + '</b>') + (o.ch == null ? '.' : o.ch >= 5 ? T.psUp : o.ch <= -5 ? T.psDn : T.psFlat));
     else if (typeof _rs !== 'undefined' && !_rs.fail && !c.isStock) out.push('<span class="ob-wait">' + T.psWait + '</span>');
@@ -148,6 +150,9 @@
       }
     } catch (e) {}
     out.push(sign);
+    return card(c, out);
+  }
+  function card(c, out) {
     return '<button type="button" class="ob-read" onclick="openTileDetail(\'' + esc(c.id) + '\',event)">'
       + '<span class="ob-read-h">' + ico(c) + '<b>' + esc(c.sym) + '</b><i>›</i></span>'
       + out.map(function (t) { return '<span class="ob-line">' + t + '</span>'; }).join('') + '</button>';
@@ -221,7 +226,7 @@
     return ch.length >= 20 ? median(ch) : null;
   }
   function unlocksSoon() {
-    if (typeof _tokenUnlocks === 'undefined' || !_tokenUnlocks) return [];
+    if (typeof isPro === 'undefined' || !isPro || typeof _tokenUnlocks === 'undefined' || !_tokenUnlocks) return [];   /* unlock warnings are Pro */
     var out = [];
     mine().forEach(function (c) {
       var u = _tokenUnlocks[c.id]; if (!u || !u.next_unlock_at) return;

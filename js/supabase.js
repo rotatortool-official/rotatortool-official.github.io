@@ -25,12 +25,12 @@ function supaRest(table, method, params) {
   var url = SUPA_URL + '/rest/v1/' + table;
   var opts = {
     method: method || 'GET',
-    headers: {
+    headers: proHeaders({   /* js/pro-gate.js: a Pro browser says so, for the paid rows */
       'apikey':        SUPA_KEY,
       'Authorization': 'Bearer ' + SUPA_KEY,
       'Content-Type':  'application/json',
       'Prefer':        method === 'POST' ? 'return=representation' : ''
-    }
+    })
   };
 
   if (method === 'GET' && params) {
@@ -171,11 +171,11 @@ function supaRedeemProCode(code, uid) {
 function _supaRpc(name, body) {
   return fetch(SUPA_URL + '/rest/v1/rpc/' + name, {
     method: 'POST',
-    headers: {
+    headers: proHeaders({
       'apikey':        SUPA_KEY,
       'Authorization': 'Bearer ' + SUPA_KEY,
       'Content-Type':  'application/json'
-    },
+    }),
     body: JSON.stringify(body || {})
   }).then(function (r) {
     if (!r.ok) throw new Error('rpc ' + name + ' ' + r.status);

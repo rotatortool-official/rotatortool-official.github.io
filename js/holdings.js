@@ -441,12 +441,12 @@ function mergeBuy(h, qty, avg) {
 }
 
 /* ── The price chart's gate: same as the holdings count ──────────
-   2 charts free, 10 Pro, counted in holdings order. Someone whose Pro
-   ended keeps every holding but sees charts on the first 2 only. */
+   Pro only since 2026-12-27 (promptove/180), up to 10. The coin window's
+   own price chart stays free for every coin. */
 function holdingChartAllowed(c) {
   var idx = holdings.findIndex(function(h) { return holdingMatches(h, c); });
   if (idx < 0) return false;
-  return idx < (isPro ? PRO_HOLDINGS_LIMIT : FREE_HOLDINGS_LIMIT);
+  return isPro && idx < PRO_HOLDINGS_LIMIT;
 }
 
 /* Takes holdingKey(h) — a coin id, or a ticker for an entry not yet
@@ -534,8 +534,8 @@ function _holderRisk(c) {
   var pct = u && u.unlock30d_pct != null ? Number(u.unlock30d_pct) : null;
   var line = (window.RotatorEngine && window.RotatorEngine.UNLOCK_PENDING_PCT != null)
     ? window.RotatorEngine.UNLOCK_PENDING_PCT : null;
-  /* The amount is free since 2026-10-10 (Daniel: Pro sells personal alerts, not data). */
-  if (pct != null && line != null && pct > line) out.push(pct.toFixed(1) + '% unlocks within 30 days');
+  /* Unlock warnings are Pro since 2026-12-27; Binance's own stay free. */
+  if (isPro && pct != null && line != null && pct > line) out.push(pct.toFixed(1) + '% unlocks within 30 days');
   return out.join(' · ');
 }
 
@@ -592,7 +592,7 @@ function renderTiles() {
     var _pl = holdingPL(c.price, h.qty, h.avg);
     var pl = _pl ? _pl.text : '', plC = _pl ? _pl.dir : '';
     /* A retired coin has no score, so no score colour either. */
-    var glw  = c._retired ? '' : { hi: 'glow-g', md: 'glow-a', lo: 'glow-r' }[scoreBand(c.score)];
+    var glw  = c._retired ? '' : { hi: 'glow-g', md: 'glow-a', lo: 'glow-r' }[scoreBand(c.score)] || '';
     var scrC = c._retired ? '' : scoreBand(c.score);
     var isTop = topG && c.sym === topG.sym && c.p24 > 0;
     var hcol = holdingColor(h);
@@ -612,7 +612,7 @@ function renderTiles() {
           + (function() { var r = _holderRisk(c); return r ? '<div class="tile-risk" title="' + r + '">⚠ ' + r + (/Binance/.test(r) ? ' <a class="tile-risk-a" href="binance-delisting.html" onclick="event.stopPropagation()">' + 'What it means' + ' ›</a>' : '') + '</div>' : ''; })()
           + (c.insight ? '<div class="tile-insight"><div class="insight-pulse ' + c.insight.color + '" data-tip="' + c.insight.tooltip.replace(/"/g, '&quot;') + '" title="' + c.insight.tooltip.replace(/"/g, '&quot;') + '"><span class="insight-dot"></span><span class="insight-lbl">' + c.insight.label + '</span><span class="insight-score">' + c.insight.score + '</span></div></div>' : '')
           + '<div class="tile-foot">' + (pl ? '<span class="tile-pl ' + plC + '">' + pl + '</span>' : '<span></span>')
-          + '<span class="tile-scr ' + scrC + '"' + (c._retired ? '' : ' style="color:' + scoreColor(c.score) + '"') + '>' + (c._retired ? '—' : c.score) + '</span></div>'
+          + (c._retired || typeof c.score === 'number' ? '<span class="tile-scr ' + scrC + '"' + (c._retired ? '' : ' style="color:' + scoreColor(c.score) + '"') + '>' + (c._retired ? '—' : c.score) + '</span>' : '') + '</div>'
           + '</div>';
   });
 
@@ -647,7 +647,7 @@ function renderTiles() {
             + '<div style="font-size:12px;color:var(--muted);">Loading…</div></div>';
       return;
     }
-    var wg = c._retired ? '' : { hi: 'glow-g', md: 'glow-a', lo: 'glow-r' }[scoreBand(c.score)];
+    var wg = c._retired ? '' : { hi: 'glow-g', md: 'glow-a', lo: 'glow-r' }[scoreBand(c.score)] || '';
     html += '<div class="tile tile-watch ' + wg + '" style="cursor:pointer;' + _hbDurFor(c.p7) + '" onclick="openTileDetail(\'' + c.id + '\',event)" title="Watching ' + c.name + '">'
           + '<div class="tile-top"><div class="tile-ico"><img src="' + c.image + '" alt="' + c.sym + ' logo" loading="lazy" width="16" height="16" onerror="this.style.display=\'none\'"></div>'
           + '<span class="tile-sym">' + c.sym + '</span>'
@@ -663,7 +663,7 @@ function renderTiles() {
           + (c._retired || typeof readingLineHtml !== 'function' ? '' : readingLineHtml(c))
           + (c.insight ? '<div class="tile-insight"><div class="insight-pulse ' + c.insight.color + '" data-tip="' + c.insight.tooltip.replace(/"/g, '&quot;') + '" title="' + c.insight.tooltip.replace(/"/g, '&quot;') + '"><span class="insight-dot"></span><span class="insight-lbl">' + c.insight.label + '</span><span class="insight-score">' + c.insight.score + '</span></div></div>' : '')
           + '<div class="tile-foot"><span class="tile-watch-lbl">watching</span>'
-          + '<span class="tile-scr ' + (c._retired ? '' : scoreBand(c.score)) + '"' + (c._retired ? '' : ' style="color:' + scoreColor(c.score) + '"') + '>' + (c._retired ? '—' : c.score) + '</span></div>'
+          + (c._retired || typeof c.score === 'number' ? '<span class="tile-scr ' + (c._retired ? '' : scoreBand(c.score)) + '"' + (c._retired ? '' : ' style="color:' + scoreColor(c.score) + '"') + '>' + (c._retired ? '—' : c.score) + '</span>' : '') + '</div>'
           + '</div>';
   });
 
@@ -686,7 +686,7 @@ function renderTiles() {
          not an error. */
       html += '<div class="tile-placeholder tile-placeholder-lead" onclick="openAddHoldingsModal()">'
             + '<div class="ph-lead-t">Add your first coin</div>'
-            + '<div class="ph-lead-d">See how the coins you hold or watch score against the market, with warnings for unlocks and exchange notices. No wallet, no API key, no account.</div>'
+            + '<div class="ph-lead-d">Follow the coins you hold or watch: price, what changed since your last visit, and a warning when Binance delists one. No wallet, no API key, no account.</div>'
             + '<span class="ph-lead-btn"><span>+</span> <span>Add a coin</span></span></div>';
     } else if (holdings.length + (i - used) < limitH) {
       html += '<div class="tile-placeholder" onclick="openAddHoldingsModal()">'
@@ -788,6 +788,15 @@ function _hpEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;
 /* ── Crypto portfolio signal ─────────────────────────────────── */
 function renderSignal(hc) {
   var el = document.getElementById('sig-content');
+  if (!isPro) {
+    /* One card for everything My holdings adds with Pro; the chart and
+       the mix are not drawn (2026-12-27, promptove/180). */
+    el.innerHTML = proCard('More from your coins', ['Up to 10 coins (free: 2)', 'The combined score of your coins and where your money sits',
+      'One chart of all your coins together', 'Telegram alerts when something changes on them']);
+    el.classList.remove('sig-many');
+    var dy0 = document.getElementById('signal-dyor'); if (dy0) dy0.style.display = 'none';
+    return;
+  }
   if (!hc || !hc.length) {
     /* Holding only coins that left the weekly list is not "no holdings". */
     el.innerHTML = '<div style="font-size:12px;color:var(--muted);">'
@@ -904,9 +913,7 @@ function _renderHoldingChart(c) {
   box.setAttribute('data-sym', c.sym);
   if (c.isStable) { box.innerHTML = ''; return; }
   if (!holdingChartAllowed(c)) {
-    box.innerHTML = '<div class="tdp-lock"><span>Price charts are free for your first ' + FREE_HOLDINGS_LIMIT
-      + ' holdings, and for up to ' + PRO_HOLDINGS_LIMIT + ' with Pro.</span>'
-      + '<button type="button" class="tdp-lock-btn" onclick="openPro()">See Pro</button></div>';
+    box.innerHTML = '';   /* free: the window's one lock card names it */
     return;
   }
   if (!_hcCache[c.sym]) box.innerHTML = '<div class="tdp-note">Loading the price chart…</div>';
@@ -973,8 +980,9 @@ function tdChartFree() {
 function tdChartTab(tab) {
   var c = typeof _tdCoin !== 'undefined' ? _tdCoin : null;
   if (!c) return;
-  _tdChartTab = tab;
   var pro = typeof _tdIsPro === 'function' && _tdIsPro();
+  if (tab === 'ri' && !pro) tab = 'price';   /* the tab is hidden for free (.td-free) */
+  _tdChartTab = tab;
   var mk = typeof currentLang !== 'undefined' && currentLang === 'mk';
   var noTv = c.isStock || c.isStable;
   [].forEach.call(document.querySelectorAll('#td-ctabs .td-ctab'), function(b) {
@@ -1405,6 +1413,7 @@ function setHoldingsChartRange(days) { _hmRange = days; renderHoldingsChart(); }
 function renderHoldingsChart() {
   var box = document.getElementById('hold-chart');
   if (!box) return;
+  if (!isPro) { box.innerHTML = ''; box.removeAttribute('data-key'); return; }
   var list = holdings.map(function(h) { return { h: h, c: coinOfHolding(h) }; })
     .filter(function(x) { return x.c && !x.c.isStable; });
   var shown = list.filter(function(x) { return holdingChartAllowed(x.c); });
@@ -1477,9 +1486,7 @@ function _drawHoldingsChart(box, shown, locked) {
     + '<div class="hm-legend">' + legend + '</div>'
     + _hmCrossRow(series)
     + _runAheadNote(series)
-    + (locked ? '<div class="tdp-lock hm-lock"><span>Price charts are free for your first ' + FREE_HOLDINGS_LIMIT
-        + ' holdings, and for up to ' + PRO_HOLDINGS_LIMIT + ' with Pro.</span>'
-        + '<button type="button" class="tdp-lock-btn" onclick="openPro()">See Pro</button></div>' : '');
+    ;
 
   _hmCrossWire(box);
   /* Crosshair: every coin's change on the day under the cursor or finger. */

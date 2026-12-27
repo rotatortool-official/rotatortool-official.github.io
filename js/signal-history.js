@@ -371,6 +371,10 @@ var SignalHistory = (function() {
   /* ── Take daily snapshot ── */
   function takeSnapshot() {
     if (typeof coins === 'undefined' || !Array.isArray(coins) || coins.length < 10) return;
+    /* The public record is made of the server's scores, and only a Pro
+       browser has them all. A free visit, or a page that fell back to its
+       own scores, must not write the day's calls. */
+    if (!isPro || !window.ROTATOR_RUN || window.ROTATOR_RUN.source !== 'server') return;
 
     var today = dateKey();
     var hist = loadHistory();

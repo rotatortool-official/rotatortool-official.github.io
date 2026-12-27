@@ -477,6 +477,7 @@ function _futuresPercentile(pick, value) {
    supaLoadCoinEvents() for why the site reads rather than detects. */
 var _eventsBySym = {};
 async function loadCoinEvents() {
+  if (!isPro) { _eventsBySym = {}; return; }     /* signs are Pro; the free counts come from board_free() */
   try {
     _eventsBySym = (typeof supaLoadCoinEvents === 'function')
       ? await supaLoadCoinEvents() : {};
@@ -486,6 +487,7 @@ async function loadCoinEvents() {
 }
 
 async function loadFuturesMetrics() {
+  if (!isPro) { _futuresBySym = {}; return; }
   if (typeof supaLoadFuturesMetrics !== 'function') return;
   try {
     _futuresBySym = await supaLoadFuturesMetrics();
@@ -632,6 +634,7 @@ async function loadBinanceTags() {
 var coinTechnicals = {};
 
 async function loadCoinTechnicals() {
+  if (!isPro) { coinTechnicals = {}; return; }   /* RSI, crosses and volume are Pro */
   try {
     var rows = null;
     if (typeof supaCacheGet === 'function') {
@@ -1148,6 +1151,10 @@ var _engineUnavailable = false;
 var _serverRunCache = null;
 
 async function runSignalEngine() {
+  /* Free visitors (2026-12-27): the scores of 10 coins, from board_free().
+     Nothing is computed here for them, so no score appears that the
+     database did not open. See js/pro-gate.js. */
+  if (!isPro) return runFreeBoard();
   var localRun = null;
   _engineUnavailable = false;
 
@@ -1584,6 +1591,7 @@ async function doLoad() {
   processIncomingRef();
   var _d = checkMyReferrals();
   isPro  = _d.pro || loadPro();
+  _gateWas = !!isPro;   /* what this load reads as; a change after this reads again (js/pro-gate.js) */
   busy   = true;
   /* Inject skeleton signal tiles immediately */
   ['sug-cards','mom-cards','worst-cards'].forEach(function(id) {
@@ -1644,7 +1652,7 @@ async function doLoad() {
     renderTokenUnlocks();
     renderFearGreed(); /* takes the banner slot if the scaling tip is already dismissed */
     prog(92, 'Almost ready — building your dashboard…');
-    renderAll();         prog(100, 'All done! This free tool is built by one person — thanks for your patience ♥');
+    renderAll();         prog(100, 'All done! Rotator is built by one person — thanks for your patience ♥');
     window.coins = coins; /* keep window.coins fresh for search/modal */
     _setLastUpdated();
     var tsEl = document.getElementById('last-updated-crypto');
@@ -3232,23 +3240,27 @@ function renderEtfFlows() {
   host.innerHTML = '<div class="bf-group etf-group">' + L.group + '</div>'
   + assets.map(function (a) {
     var s = f[a];
+    /* Free (2026-12-27): the numbers. The day-by-day bars and the window
+       with a year of history are Pro, said once under the strip. */
     return '<button type="button" class="etf-tile etf-' + _etfTone(s) + '" onclick="openEtfModal(\'' + a + '\')"'
       + ' aria-label="' + L.name[a] + ': ' + _esc(_etfHead(s)) + '. ' + L.open + '.">'
       + '<div class="etf-tile-top"><span class="bf-k">' + L.name[a] + '</span>'
-      + '<span class="etf-more">' + L.details + '</span></div>'
+      + (isPro ? '<span class="etf-more">' + L.details + '</span>' : '') + '</div>'
       + '<div class="etf-num ' + (s.last.total >= 0 ? 'up' : 'dn') + '" title="' + L.netFlow + ', ' + L.on + _etfDay(s.last.day) + '">' + _etfM(s.last.total) + '</div>'
       + '<div class="etf-subs"><span class="etf-sub">' + L.on + _etfDay(s.last.day) + '</span>'
       + '<span class="etf-sub">' + L.d5 + _etfM(s.sum5) + '</span>'
       + '<span class="etf-sub">' + L.d20 + _etfM(s.sum20) + '</span></div>'
-      + _etfBars(s.bars, s.provisional, false)
+      + (isPro ? _etfBars(s.bars, s.provisional, false) : '')
       + '<div class="etf-head">' + _esc(_etfHead(s)) + '</div>'
       + '</button>';
   }).join('')
+  + (isPro ? '' : '<div class="flow-lock">' + _tdProLock('The day-by-day chart and up to a year of history are part of Pro.') + '</div>')
   + '<div class="etf-src">' + L.strip + ' · ' + L.source + ': <a href="https://farside.co.uk/" target="_blank" rel="noopener">Farside Investors</a>'
   + (_etfAgeMs != null && L === _ETF_TXT.en ? ' · ' + _bfAge(_etfAgeMs) : '') + '</div>';
 }
 
 function openEtfModal(asset) {
+  if (!isPro) { openPro(); return; }
   if (asset) _etfAsset = asset;
   var body = document.getElementById('etf-modal-body');
   var f = _etfFlows, L = _etfL();
@@ -3407,10 +3419,10 @@ function _cfTile(dir) {
   }).join('');
   return '<button type="button" class="etf-tile cf-tile" onclick="openChainFlowsModal(' + dir + ')" aria-label="' + (dir > 0 ? L.in : L.out) + ': '
     + (dir > 0 ? L.headIn : L.headOut) + ' ' + L.open + '.">'
-    + '<div class="etf-tile-top"><span class="bf-k">' + (dir > 0 ? L.in : L.out) + '</span><span class="etf-more">' + L.details + '</span></div>'
+    + '<div class="etf-tile-top"><span class="bf-k">' + (dir > 0 ? L.in : L.out) + '</span>' + (isPro ? '<span class="etf-more">' + L.details + '</span>' : '') + '</div>'
     + '<div class="etf-num ' + (dir > 0 ? 'up' : 'dn') + '">' + (rows.length ? _cfUsd(sum, true) : '—') + '</div>'
     + '<div class="etf-subs"><span class="etf-sub">' + L.week + '</span><span class="etf-sub">' + L.chains(rows.length) + '</span></div>'
-    + (list ? '<div class="cf-list">' + list + '</div>' : '')
+    + (list && isPro ? '<div class="cf-list">' + list + '</div>' : '')
     + '<div class="etf-head">' + (rows.length ? (dir > 0 ? L.headIn : L.headOut) : (dir > 0 ? L.none : L.noneOut)) + '</div>'
     + '</button>';
 }
@@ -3422,6 +3434,7 @@ function renderChainFlows() {
   if (!_cf || !Array.isArray(_cf.chains) || _cf.chains.length < 5) { host.style.display = 'none'; return; }
   host.style.display = '';
   host.innerHTML = '<div class="bf-group etf-group">' + L.group + '</div>' + _cfTile(1) + _cfTile(-1)
+    + (isPro ? '' : '<div class="flow-lock">' + _tdProLock('Which chains gained and lost them, all of them by name, is part of Pro.') + '</div>')
     + '<div class="etf-src">' + L.strip + ' · ' + L.source + ': <a href="https://defillama.com/stablecoins/chains" target="_blank" rel="noopener">DefiLlama</a>'
     + (_cfAgeMs != null && L === _CF_TXT.en ? ' · ' + _bfAge(_cfAgeMs) : '') + '</div>';
 }
@@ -3438,10 +3451,9 @@ function renderChainFlows() {
    missing here may simply have no published schedule, and the footer
    says so rather than implying the rest are clear.
 
-   Every row is free in full (Daniel, 2026-10-10: "offer just
-   personalised alerts with pro and let the data be visible"). What Pro
-   sells is the Telegram briefing that names an unlock on a coin you
-   hold, 3+ days ahead.
+   Free since 2026-12-27: the 3 biggest (promptove/180). Pro: every row,
+   the window with all dates, and the Telegram briefing that names an
+   unlock on a coin you hold, 3+ days ahead.
    Both themes since 2026-10-10 (Daniel approved the light-theme trial). */
 var _UL_ROWS = 8, _UL_MIN = 0.5, _UL_DAYS = 30, _ulTimer = null;
 var _UL_TXT = {
@@ -3489,7 +3501,7 @@ function _ulTick() {
    some, staker payouts. Never called "burned" alone for that reason.
    Ranked by the 30 days as a share of market cap, a year's pace, so the
    biggest change in supply comes first, like the unlocks beside it.
-   Free in full: there is no alert to sell here. */
+   Pro since 2026-12-27 (promptove/180). */
 var _hr = null, _HR_ROWS = 8;
 var _HR_TXT = {
   en: { title: 'Buybacks & burns', d30: 'last 30 days', yr: 'of mcap / yr',
@@ -3510,12 +3522,13 @@ function _ulEmb(id, inList) {
 }
 function _hrL() { return (typeof currentLang !== 'undefined' && currentLang === 'mk') ? _HR_TXT.mk : _HR_TXT.en; }
 async function loadHolderReturns() {
+  if (!isPro) { _hr = null; return; }   /* buybacks and burns are Pro (2026-12-27) */
   if (typeof supaCacheGetStale !== 'function') return;
   try { var row = await supaCacheGetStale('holder_returns_summary'); if (row && row.data) _hr = row.data; }
   catch (e) { console.warn('[buybacks] read skipped:', e.message); }
 }
 function _hrTile() {
-  if (!_hr || !Array.isArray(_hr.coins)) return '';
+  if (!isPro || !_hr || !Array.isArray(_hr.coins)) return '';
   var L = _hrL(), byId = {};
   (typeof coins !== 'undefined' && Array.isArray(coins) ? coins : []).forEach(function (c) { if (c && c.id) byId[c.id] = c; });
   var rows = _hr.coins.map(function (r) {
@@ -3556,7 +3569,8 @@ function renderTokenUnlocks() {
   }).filter(Boolean);
   if (!Object.keys(_tokenUnlocks).length) { host.style.display = 'none'; return; }
   rows.sort(function (a, b) { return b.pct - a.pct || a.at - b.at; });   /* biggest change on top */
-  var list = rows.slice(0, _UL_ROWS).map(function (r, i) {
+  var more = isPro ? 0 : Math.max(0, rows.length - 3);
+  var list = rows.slice(0, isPro ? _UL_ROWS : 3).map(function (r, i) {   /* free: the 3 biggest */
     var c = r.c, day = new Date(r.at),
       size = '<span class="ul-pct">' + (r.pct >= 10 ? r.pct.toFixed(0) : r.pct.toFixed(1)) + '%</span>'
         + '<span class="ul-usd">' + (r.usd != null ? '≈' + _cfUsd(r.usd) : '') + '</span>';
@@ -3572,14 +3586,15 @@ function renderTokenUnlocks() {
   host.innerHTML = '<div class="bf-group etf-group">' + L.group + '</div>'
     + '<div class="etf-tile ul-tile">'
     + '<div class="etf-tile-top"><span class="bf-k">' + L.title + _ulEmb('lock') + '</span>'
-    + (typeof openUnlocksModal === 'function' && list
+    + (isPro && typeof openUnlocksModal === 'function' && list
       ? '<button type="button" class="etf-more fc-open" onclick="openUnlocksModal()">' + L.d30 + ' · ' + _ulFcL().open + '</button>'
       : '<span class="etf-more">' + L.d30 + '</span>') + '</div>'
     + (list ? '<div class="ul-list">' + _ulEmb('lock', true) + list + '</div><div class="etf-head">' + L.note + '</div>'
-            + (isPro ? '' : '<div class="ul-tg" onclick="openPro()">' + L.tg + '</div>')
             : '<div class="etf-head">' + L.none + '</div>')
     + '</div>'
     + hr
+    + (isPro ? '' : '<div class="flow-lock">' + _tdProLock((more ? '<span>' + more + '</span> <span>more unlocks this month, with dates, and the buybacks and burns are part of Pro.</span>'
+        : 'Every unlock date, and the buybacks and burns, are part of Pro.')) + '</div>')
     + '<div class="etf-src">' + L.foot + (hr ? ' · ' + _hrL().foot : '') + ' · ' + L.source
     + ': <a href="https://defillama.com/unlocks" target="_blank" rel="noopener">DefiLlama</a></div>';
   if (list && !_ulTimer) _ulTimer = setInterval(_ulTick, 1000);
@@ -3588,6 +3603,7 @@ function renderTokenUnlocks() {
 /* dir: 1 from Arriving (biggest gain on top), -1 from Leaving (biggest loss on top). Without it
    (a header click, a language switch) the current order stays. */
 function openChainFlowsModal(dir) {
+  if (!isPro) { openPro(); return; }
   if (dir === 1 || dir === -1) { _cfSort = { key: 'p7', dir: -dir }; _cfShareDir = dir; }
   var body = document.getElementById('cf-modal-body');
   var L = _cfL();
@@ -4711,6 +4727,50 @@ function insightSignalClass(s) {
   return 'neutral';
 }
 
+/* ── The coin window for a free visitor (2026-12-27, promptove/180) ──
+   Price, chart, TradingView, the 7-day move, the score, Binance's own
+   warnings, the coin's links. Everything else is behind ONE card that
+   says what it is (one Pro mark per window, Daniel 2026-10-28). The
+   Pro sections are hidden by .td-free in styles.css and never filled:
+   the server does not send their data to a free visitor. */
+function _tdFreeWindow(c) {
+  var panel = document.getElementById('td-panel'), scSec = document.getElementById('td-score-sec');
+  panel.classList.add('td-free');
+  if (typeof _tdxCollapse === 'function') _tdxCollapse();   /* Pro ended while the full view was open */
+  var num = document.getElementById('td-score-num'), bars = document.getElementById('td-score-bars');
+  var accent = document.getElementById('td-accent-bar'); if (accent) accent.style.background = '';
+  var wk = typeof c.p7 === 'number' && isFinite(c.p7) ? '<div class="td-free-row"><span>7 days</span><b class="' + (c.p7 >= 0 ? 'up' : 'dn') + '">' + (c.p7 >= 0 ? '+' : '−') + Math.abs(c.p7).toFixed(1) + '%</b></div>' : '';
+  scSec.style.display = c.isStable ? 'none' : '';
+  num.innerHTML = '<div class="td-score-num-val td-score-wait">·</div><div class="td-score-num-lbl">/ ' + (c.isStock ? 70 : 100) + '</div>';
+  bars.innerHTML = wk;
+  if (!c.isStable) coinFree(c.id).then(function (v) {
+    if (_tdCoin !== c || _tdIsPro()) return;
+    var ok = v && typeof v.score === 'number';
+    num.innerHTML = ok
+      ? '<div class="td-score-num-val" style="color:' + scoreColor(v.score) + ';">' + Math.round(v.score) + '</div><div class="td-score-num-lbl">/ ' + (c.isStock ? 70 : 100) + '</div>'
+      : '<div class="td-score-num-val">—</div>';
+    if (ok && accent) accent.style.background = scoreColor(v.score);
+    bars.innerHTML = wk + (ok && v.pct != null && !c.isStock ? '<div class="td-free-row"><span>Higher score than</span><b>' + Math.round(v.pct) + '% <i>of coins</i></b></div>' : '')
+      + (ok ? '<div class="td-free-how">How a coin has done against the rest. It describes the past, not the future.</div>'
+            : '<div class="td-free-how">' + (v === undefined ? 'The score could not load. Close the coin and open it again.' : 'Rotator has no score for this coin.') + '</div>');
+  });
+  /* Binance's own warnings stay free: they protect money already held. */
+  var warn = document.getElementById('td-warn'), risk = typeof _holderRisk === 'function' ? _holderRisk(c) : '';
+  if (warn) warn.innerHTML = risk ? '<div class="td-warn-row">⚠ ' + (typeof isHeldCoin === 'function' && isHeldCoin(c) ? 'You hold this · ' : '') + _esc(risk) + ' <a class="td-warn-a" href="binance-delisting.html">What it means ›</a></div>' : '';
+  var lock = document.getElementById('td-free-lock');
+  if (!lock) { lock = document.createElement('div'); lock.id = 'td-free-lock'; lock.className = 'td-section'; }
+  document.getElementById('td-bnb-top').insertAdjacentElement('afterend', lock);
+  lock.innerHTML = c.isStable ? '' : proCard('The full reading of this coin', c.isStock
+    ? ['The three parts of its score', '8 business checks from the company\'s yearly reports', 'Market size, volume and the 14 and 30-day moves']
+    : ['Is the trend turning? Its signs, with their record', 'RSI, funding and open interest, with their history', 'Supply, the next unlock and the three parts of the score', 'Telegram alerts when something changes on this coin']);
+  var pos = document.getElementById('td-edit-hold-sec'), held = holdings.some(function (h) { return holdingMatches(h, c); });
+  if (pos) {
+    pos.style.display = held ? '' : 'none';
+    if (held) { document.getElementById('td-buy-qty').value = ''; document.getElementById('td-buy-avg').value = ''; renderTdPosition(c); }
+  }
+  if (typeof tdMiniChart === 'function') tdMiniChart(c);
+}
+
 function openTileDetail(coinId, evt) {
   if (evt) evt.stopPropagation();
   /* The row's hover card (or its pending 200ms timer) must not outlive
@@ -4770,6 +4830,11 @@ function openTileDetail(coinId, evt) {
     badge.textContent = c.isStock ? 'STOCK' : 'CRYPTO';
     badge.className   = 'td-type-badge ' + (c.isStock ? 'stock' : 'crypto');
   }
+
+  /* Free visitors get the short window (2026-12-27, promptove/180). */
+  if (!_tdIsPro()) { _tdFreeWindow(c); _positionPanel(panel, evt); return; }
+  panel.classList.remove('td-free');
+  var _fl = document.getElementById('td-free-lock'); if (_fl) _fl.remove();
 
   /* Score breakdown — tile grid with checkmarks */
   var scC = scoreColor(c.score);
@@ -5819,7 +5884,7 @@ function _shareText() {
   var scoreEl = document.querySelector('#td-score-bars span');
   var score = scoreEl ? scoreEl.textContent.trim() : '';
   /* The reading and its signs, since the badges are gone (2026-10-04). */
-  var R = (typeof coinReading === 'function' && _tdCoin) ? coinReading(_tdCoin) : null;
+  var R = (isPro && typeof coinReading === 'function' && _tdCoin) ? coinReading(_tdCoin) : null;
   var signals = R ? [R.head] : [];
   var arrow = chg.indexOf('+') === 0 ? '▲' : chg.indexOf('-') === 0 || chg.indexOf('−') === 0 ? '▼' : '◆';
   var coinUrl = ROTATOR_SHARE.link + '/?coin=' + encodeURIComponent(sym);
@@ -5979,7 +6044,7 @@ function _shareChartCard(c, rows, wm) {
   if (typeof _fcDrawFlow === 'function' && typeof shareTiles === 'function') {
     var sEl = document.querySelector('#td-score-num .td-score-num-val');
     var sc = sEl ? sEl.textContent.trim().split('/')[0].trim() : (c.score != null ? String(c.score) : '');
-    var sn = parseInt(sc, 10), Rd = (typeof coinReading === 'function') ? coinReading(c) : null;
+    var sn = parseInt(sc, 10), Rd = (isPro && typeof coinReading === 'function') ? coinReading(c) : null;
     _fcDrawFlow({
       kind: 'line', line: line, tag: money(c.price),
       kicker: name.toUpperCase() === sym.toUpperCase() ? sym : name + ' (' + sym + ')',
@@ -6060,7 +6125,7 @@ function _shareChartCard(c, rows, wm) {
     var scn = parseInt(score, 10);
     ctx.fillStyle = scn >= 60 ? UP : scn >= 35 ? '#f3ba2f' : DN; ctx.font = '800 22px Inter, sans-serif'; ctx.fillText(score + '/100', sx, 458);
   }
-  var R = (typeof coinReading === 'function') ? coinReading(c) : null;
+  var R = (isPro && typeof coinReading === 'function') ? coinReading(c) : null;   /* the reading is Pro */
   if (R && R.head) {
     ctx.fillStyle = '#8a96a8';
     var note = 'Reading: ' + R.head;   /* Rotator is written once, in the gold bar */
@@ -6089,7 +6154,7 @@ function _shareClassic(c) {
   var score   = scoreEl ? scoreEl.textContent.trim().split('/')[0].trim() : (c.score || '');
 
   /* Rotator's reading of the coin: its headline and its up / cooling signs. */
-  var R = (typeof coinReading === 'function') ? coinReading(c) : null;
+  var R = (isPro && typeof coinReading === 'function') ? coinReading(c) : null;   /* the reading is Pro */
 
   /* ── The card (redesigned 2026-10-06, promptove/138) ──────────────
      Seen at ~500px wide in a feed, so: few things, all large. The week
@@ -6276,7 +6341,7 @@ var _viralCopyIdx = 0;
 function _viralFacts(sym) {
   var c = (typeof coins !== 'undefined' && coins.find(function (x) { return x.sym === sym; })) || _tdCoin || {};
   var wk = c.p7 != null && isFinite(c.p7) ? (c.p7 >= 0 ? '+' : '−') + Math.abs(c.p7).toFixed(1) + '%' : null;
-  var R = (typeof coinReading === 'function') ? coinReading(c) : null;
+  var R = (isPro && typeof coinReading === 'function') ? coinReading(c) : null;   /* the reading is Pro */
   return { week: wk, head: R && R.head ? R.head : '' };
 }
 var _viralCopyTemplates = [
@@ -6574,13 +6639,13 @@ function _buildRowTip(row, cx, cy) {
   var warnings = [];
   var band = (typeof scoreBand === 'function') ? scoreBand(scN) : (scN >= 65 ? 'hi' : 'lo');
 
-  if ((maxSup <= 0 || (unlock >= 0 && unlock < 20)) && scN < 45) {
+  if (score !== '' && (maxSup <= 0 || (unlock >= 0 && unlock < 20)) && scN < 45) {
     warnings.push('⚠️ <strong>Supply risk:</strong> most of the supply is not out yet (or there is no cap), and the score is weak.');
   }
-  if (scN < 20) {
+  if (score !== '' && scN < 20) {
     warnings.push('🔻 <strong>Lagging:</strong> it has done worse than most coins lately.');
   }
-  if (band === 'hi' && mcap !== '—') {
+  if (score !== '' && band === 'hi' && mcap !== '—') {
     warnings.push('✅ <strong>Strong:</strong> it has done better than most coins lately.');
   }
 

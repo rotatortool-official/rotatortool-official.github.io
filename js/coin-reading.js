@@ -273,6 +273,7 @@ function _tdSignsRaw(c) {
 }
 
 function _tdStatus(c) {
+  if (typeof c.score !== 'number') return 'middle';   /* not open to this visitor: null <= 35 is true */
   if (c.score >= 55) return 'ahead';
   if (c.score <= 35) return 'lagging';
   return 'middle';
@@ -577,6 +578,7 @@ function coinReading(c) {
 /* The reading's headline on a small tile, before the coin is opened.
    The sub-sentence is its hover text. Empty for stocks and stables. */
 function readingLineHtml(c) {
+  if (!isPro) return '';   /* the reading is Pro; without its data it would say 'no signs' */
   var R = coinReading(c);
   if (!R) return '';
   return '<div class="tile-reading ' + R.tone + '" title="' + _esc(R.sub) + '">' + _esc(R.head) + '</div>';

@@ -672,6 +672,7 @@ function _ulDayBars(rows) {
   return bars;
 }
 function openUnlocksModal() {
+  if (!isPro) { openPro(); return; }
   var body = document.getElementById('ul-modal-body'), L = _ulFcL();
   if (!body) return;
   var rows = _ulRows(), bars = _ulDayBars(rows), now = Date.now();
@@ -757,6 +758,7 @@ function _hrRows() {
 }
 function _hrYr(v) { return (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + '%'; }
 function openBurnsModal() {
+  if (!isPro) { openPro(); return; }
   var body = document.getElementById('hr-modal-body'), L = _hrFcL();
   if (!body) return;
   var rows = _hrRows();

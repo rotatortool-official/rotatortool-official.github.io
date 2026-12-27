@@ -278,10 +278,14 @@ function renderDayBrief() {
     try {
       var R = _twScan();
       if (R && R.up && R.down) {
+        /* Free: the counts from board_free(), a lower bound ("about"). */
+        var nUp = R.free ? R.n.up : R.up.length, nDn = R.free ? R.n.down : R.down.length;
+        if (R.free && !nUp && !nDn) throw 0;   /* not loaded: leave the line out */
+        var ab = R.free ? (mk ? 'околу ' : 'about ') : '';
         bits.push(mk
-          ? R.up.length + ' монети што заостануваа покажуваат знаци на пораст, ' + R.down.length + ' што трчаа напред се ладат'
-          : R.up.length + ' lagging coins show turn-up signs, ' + R.down.length + ' that ran ahead are cooling');
-        pbits.push(R.up.length + ' coins turning up, ' + R.down.length + ' cooling');
+          ? ab + nUp + ' монети што заостануваа покажуваат знаци на пораст, ' + ab + nDn + ' што трчаа напред се ладат'
+          : ab + nUp + ' lagging coins show turn-up signs, ' + ab + nDn + ' that ran ahead are cooling');
+        pbits.push(ab + nUp + ' coins turning up, ' + ab + nDn + ' cooling');
       }
     } catch (e) {}
   }
@@ -397,7 +401,7 @@ function renderCapitalBtc() {
   if (!host || typeof coins === 'undefined') return;
   var btc = coins.find(function (c) { return c.sym === 'BTC' && !c.isStock; });
   if (!btc) { host.innerHTML = ''; return; }
-  _capLoadHist();
+  if (isPro) _capLoadHist();   /* the history chart is Pro; the numbers are for everyone */
   var mk = (typeof currentLang !== 'undefined' && currentLang === 'mk');
   var L = mk ? {
     k: 'Bitcoin наспроти другите монети', d7: '7 дена', d30: '30 дена',
@@ -465,7 +469,8 @@ function renderCapitalBtc() {
   _capLast = { r7: r7, r30: r30, story: story };
   /* Text on the left, the chart on the right (below on phones), so the
      two never overlap (Daniel, 2026-10-13). */
-  host.classList.toggle('has-chart', !!_capHist);
+  var chart = !!_capHist && isPro;
+  host.classList.toggle('has-chart', chart);
   host.innerHTML = '<button type="button" class="cap-share" onclick="shareCapitalBtc()" aria-label="' + L.shareL + '">'
     + '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>'
     + '<span>' + L.share + '</span></button>'
@@ -480,11 +485,12 @@ function renderCapitalBtc() {
           + (r.rel >= 0 ? '+' : '−') + Math.abs(r.rel).toFixed(1) + '%</b></span></div>';
       }).join('')
     + '</div>'
-    + (_capHist ? '<div class="cap-side">' + _capChartSvg(_capHist)
+    + (chart ? '<div class="cap-side">' + _capChartSvg(_capHist)
         + '<div class="cap-axis"><span>' + _capDay(_capHist[0].day, mk) + '</span><span>' + (mk ? 'денес' : 'today') + '</span></div>'
         + '<div class="cap-legend"><div><i class="cap-sw cap-sw-big"></i>' + L.legend[0] + '</div>'
         + '<div><i class="cap-sw cap-sw-small"></i>' + L.legend[1] + '</div>'
-        + '<p>' + L.legend[2] + '</p></div></div>' : '');
+        + '<p>' + L.legend[2] + '</p></div></div>' : '')
+    + (isPro ? '' : '<div class="flow-lock">' + _tdProLock('The chart of big and small coins against Bitcoin since April is part of Pro.') + '</div>');
 }
 function _capDay(d, mk) {
   var mon = mk ? ['јан.','фев.','мар.','апр.','мај','јун.','јул.','авг.','сеп.','окт.','ноем.','дек.'] : ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -505,7 +511,7 @@ function shareCapitalBtc() {
   };
   function pct(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'; }
   var head = HEAD[_capLast.story];
-  var h = _capHist || [];
+  var h = isPro && _capHist || [];
   var line = h.map(function (r) { return r.big; });
   var stats = [];
   if (r7) stats.push(['7 days', r7.beat + ' of ' + r7.n + ' beat BTC', r7.share >= 0.5 ? 'up' : 'dn']);
@@ -524,7 +530,7 @@ function shareCapitalBtc() {
     stats: stats,
     note: 'The middle coin against BTC: ' + (r7 ? '7 days ' + pct(r7.rel) : '') + (r7 && r30 ? ' · ' : '') + (r30 ? '30 days ' + pct(r30.rel) : '') + ' · what happened, not a forecast · Binance',
     sym: 'ALTSEASON',
-    text: head + '\nBitcoin vs the rest, live and free on Rotator → ' + ROTATOR_SHARE.link
+    text: head + '\nBitcoin vs the rest, live on Rotator → ' + ROTATOR_SHARE.link
   });
 }
 
@@ -654,7 +660,7 @@ function sigTile(c, kind) {
       + '<div class="sig-stat"><span class="sig-stat-l">MCAP</span><span class="sig-stat-v am">' + mcapStr + '</span></div>'
       + '<div class="sig-stat"><span class="sig-stat-l">UNLOCK</span><span class="sig-stat-v am">' + unlockStr + '</span></div>'
       + per
-      + '<div class="sig-stat"><span class="sig-stat-l">SCR</span><span class="sig-stat-v '  + scC  + '" style="color:' + scoreColor(c.score) + '">' + c.score + '</span></div>'
+      + (typeof c.score === 'number' ? '<div class="sig-stat"><span class="sig-stat-l">SCR</span><span class="sig-stat-v '  + scC  + '" style="color:' + scoreColor(c.score) + '">' + c.score + '</span></div>' : '')
     + '</div>'
     + (typeof readingLineHtml === 'function' ? readingLineHtml(c) : '')
     + seedNote(c)
@@ -938,10 +944,9 @@ function _lensColor(lens, v, lo, hi) {
   return 'hsl(' + hue.toFixed(0) + ',72%,' + (46 + t * 6).toFixed(0) + '%)';
 }
 
-/* A lens with `pro: true` shows a PRO mark to non-Pro visitors and a
-   click opens the Pro window. None has it since 2026-10-10: the golden /
-   death cross lenses went free (Daniel: Pro sells personal alerts, not data). */
-function _lensLocked(l) { return !!(l && l.pro && (typeof isPro === 'undefined' || !isPro)); }
+/* Every lens is Pro since 2026-12-27 (promptove/180): RSI, open interest,
+   funding and crosses. The rail is not drawn for a free visitor. */
+function _lensLocked(l) { return !!(l && (typeof isPro === 'undefined' || !isPro)); }
 function setLens(id) {
   var l = LENSES.filter(function (x) { return x.id === id; })[0];
   if (_lensLocked(l)) { if (typeof openPro === 'function') openPro(); return; }
@@ -951,6 +956,7 @@ function setLens(id) {
 }
 
 function renderLensRail() {
+  if (!isPro) { var old = document.getElementById('lens-rail'); if (old) old.remove(); return; }   /* the line above the table names it */
   var panel = document.getElementById('crypto-panel');
   if (!panel) return;
   var table = panel.querySelector('table');
@@ -1402,6 +1408,24 @@ function _buildRotationTiles(sells, buys, allBuys, slots) {
   return tiles;
 }
 
+/* What a free visitor sees in the three columns: the 3 coins that fell
+   most (prices are open), the 3 best scores (board_free), and what the
+   rotation column holds. Nothing is recorded from here: the daily
+   momentum and holdings records need every score. */
+function _freeTopBars() {
+  var worst = coins.filter(function(c) { return !c.isStock && !c.isStable && !c._retired; }).sort(function(a, b) { return a.p30 - b.p30; }).slice(0, 3);
+  var best = freeBest();
+  var worstEl = document.getElementById('worst-cards'), momEl = document.getElementById('mom-cards'), sugEl = document.getElementById('sug-cards');
+  if (worstEl) worstEl.innerHTML = '<div class="sig-tiles-grid">' + worst.map(function(c) { return sigTile(c, 'wrst'); }).join('') + '</div>'
+    + seedEvidenceFooter(worst) + _tdProLock('The next 3 in this list are part of Pro.');
+  if (momEl) momEl.innerHTML = (best.length
+      ? '<div class="sig-tiles-grid">' + best.map(function(c) { return sigTile(c, 'mom'); }).join('') + '</div>' + seedEvidenceFooter(best)
+      : '<div class="no-sug">' + (_boardFree ? 'No coins above the momentum threshold right now.' : 'The scores are loading.') + '</div>')
+    + _tdProLock('The next 3 in this list are part of Pro.');
+  if (sugEl) sugEl.innerHTML = proCard('Rotation opportunities', ['Your coins that ran ahead, next to coins that lag',
+    'The reason behind each pair', 'How often each kind of idea worked before']);
+}
+
 /* Render all three signal columns */
 function renderTopBars() {
   /* No re-run here any more (Step B). Zone/score are server-authoritative
@@ -1426,7 +1450,9 @@ function renderTopBars() {
       + '</div></div>';
   }
 
-  /* ── Column 3: Worst 30D — the same for everyone since 2026-10-10 ──
+  if (!isPro) { _freeTopBars(); return; }
+
+  /* ── Column 3: Worst 30D — six coins; free shows three (_freeTopBars) ──
      bStocks excluded — separate scoring model (momentum-only, no
      tokenomics), not directly comparable to crypto rotation signals. */
   var worstAll = coins.slice().filter(function(c) { return !c.isStock; }).sort(function(a, b) { return a.p30 - b.p30; });
@@ -1463,7 +1489,8 @@ function renderTopBars() {
      are idempotent (server checks "already recorded today" and no-ops),
      so calling this on every render is safe, same pattern as the
      existing takeSnapshot() call. */
-  if (typeof supaRecordMomentumSnapshot === 'function') {
+  var _srv = !!(window.ROTATOR_RUN && window.ROTATOR_RUN.source === 'server');   /* never record this browser's own scores */
+  if (_srv && typeof supaRecordMomentumSnapshot === 'function') {
     var momRows = momAll.slice(0, 20).map(function(c) {
       return {
         coin_id: c.id, coin_sym: c.sym, coin_name: c.name || '',
@@ -1474,7 +1501,7 @@ function renderTopBars() {
     });
     if (momRows.length) supaRecordMomentumSnapshot(momRows, (window.ROTATOR_RUN && window.ROTATOR_RUN.engineVersion) || null);
   }
-  if (typeof supaRecordHoldingsSnapshot === 'function' && typeof holdings !== 'undefined' && holdings.length) {
+  if (_srv && typeof supaRecordHoldingsSnapshot === 'function' && typeof holdings !== 'undefined' && holdings.length) {
     /* This one writes a SERVER snapshot, so resolving the wrong coin
        would record the wrong asset permanently rather than just
        mis-drawing a tile. Goes through coinOfHolding() like everything
@@ -1739,7 +1766,7 @@ function maybeSyncInsightSnapshots() {
   if (!coins || !coins.length) return;
   /* Make sure at least one coin has an insight computed — otherwise
      computeInsights hasn't run yet (e.g. very first boot frame). */
-  var hasAny = coins.some(function(c) { return c.insight && typeof c.insight.score === 'number'; });
+  var hasAny = isPro ? coins.some(function(c) { return c.insight && typeof c.insight.score === 'number'; }) : !!(_boardFree && _boardFree.run);
   if (!hasAny) return;
   _insightSyncStarted = true;
 
@@ -1785,6 +1812,9 @@ function postTodaysInsights() {
       }
     });
   });
+  /* A free visit has no insights to send, but it still starts the day's
+     record: the server copies its own run and ignores these rows. */
+  if (!isPro) rows = [{ coin_id: 'bitcoin', coin_sym: 'BTC', price: null, insight: {} }];
   if (!rows.length) return;
 
   /* Small delay so we don't fight the initial render for CPU. */
@@ -1921,6 +1951,20 @@ function _scorePhase(c) {
   return '<span class="sph sph-' + st + '" title="This week: ' + (st === 'ahead' ? 'ran ahead of most coins' : st === 'lagging' ? 'trailed most coins' : 'in the middle of the pack') + '">' + lab + '</span>';
 }
 
+/* A score that is not open in the list. The coin's own window shows it,
+   so the cell points there. */
+var _scoreLockCell = '<td class="r" data-label="SCORE"><div class="sw"><span class="sv-lock" title="Open the coin to see its score. Every score in one list is part of Pro.">🔒</span></div></td>';
+/* One line above the table that says what is open and what is Pro. */
+function _coinsLockLine() {
+  var panel = document.getElementById('crypto-panel'), el = document.getElementById('coins-lock');
+  if (!panel || !panel.parentNode) return;
+  if (isPro) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement('div'); el.id = 'coins-lock';
+  el.innerHTML = _tdProLock('The 10 biggest coins show their score here, and any coin shows it when you open it. Every score in one list, sorted by score, RSI or funding, is part of Pro.');
+  panel.parentNode.insertBefore(el, panel);
+}
+
 function renderTable() {
   var body = document.getElementById('tbody');
   if (!coins.length) return;
@@ -1966,9 +2010,9 @@ function renderTable() {
       if (bv == null) return -1;
       return _lens.dir === 'recent' ? av - bv : bv - av;
     }
-    if (sortTF === 0)  return b.score - a.score;
+    if (sortTF === 0 && isPro)  return b.score - a.score;
     if (sortTF === 24) return b.p24 - a.p24;
-    if (sortTF === 7)  return b.p7  - a.p7;
+    if (sortTF === 7 || sortTF === 0)  return b.p7  - a.p7;   /* 0 = Pro ended while sorted by score */
     if (sortTF === 14) return b.p14 - a.p14;
     return b.p30 - a.p30;
   });
@@ -1978,12 +2022,13 @@ function renderTable() {
   var html = toRender.map(function(c, i) {
     var isH    = hSyms.indexOf(c.sym) >= 0;
     var sc     = c.score;
+    var open   = typeof sc === 'number';   /* free: the 10 biggest coins (js/pro-gate.js) */
     var scC    = scoreColor(sc);
     var mcapStr = c.mcap ? '$' + (c.mcap/1e9 >= 1 ? (c.mcap/1e9).toFixed(2) + 'B' : (c.mcap/1e6).toFixed(0) + 'M') : '—';
     var circSup = c.circulating_supply || 0;
     var maxSup  = c.max_supply || 0;
     var unlockPct = (circSup && maxSup && maxSup > 0) ? Math.round((circSup / maxSup) * 100) : -1;
-    var tipData = 'data-sym="' + c.sym + '" data-name="' + c.name + '" data-mcap="' + mcapStr + '" data-score="' + sc + '" data-p24="' + c.p24.toFixed(2) + '" data-p7="' + c.p7.toFixed(2) + '" data-p30="' + c.p30.toFixed(2) + '" data-held="' + (isH ? '1' : '0') + '" data-circ="' + circSup + '" data-maxsup="' + maxSup + '" data-unlock="' + unlockPct + '"';
+    var tipData = 'data-sym="' + c.sym + '" data-name="' + c.name + '" data-mcap="' + mcapStr + '" data-score="' + (open ? sc : '') + '" data-p24="' + c.p24.toFixed(2) + '" data-p7="' + c.p7.toFixed(2) + '" data-p30="' + c.p30.toFixed(2) + '" data-held="' + (isH ? '1' : '0') + '" data-circ="' + circSup + '" data-maxsup="' + maxSup + '" data-unlock="' + unlockPct + '"';
     var isW = (typeof isWatchedCoin === 'function') && isWatchedCoin(c);
     var eyeSvg = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
     var qaBtnHtml = isH
@@ -2012,13 +2057,13 @@ function renderTable() {
       col7   = '<td class="pc" data-label="7D">'  + pctSpan(c.p7)  + '</td>';
       col14  = '<td class="pc" data-label="14D">' + pctSpan(c.p14) + '</td>';
       col30  = '<td class="pc" data-label="30D">' + pctSpan(c.p30) + '</td>';
-      colScore = '<td class="r" data-label="SCORE" title="Partial score: momentum only (max 70). No tokenomics data applies to equities — not directly comparable to a crypto score."><div class="sw">' + _scorePhase(c) + '<span class="sv" style="color:' + scC + ';">' + sc + '</span>' + _scoreBar(sc, scC) + '<span style="font-size:12px;color:var(--muted);margin-left:3px;">MOM</span></div></td>';
-    } else {   /* the Rotator Score for everyone since 2026-10-10 (was blurred for free) */
+      colScore = !open ? _scoreLockCell : '<td class="r" data-label="SCORE" title="Partial score: momentum only (max 70). No tokenomics data applies to equities — not directly comparable to a crypto score."><div class="sw">' + _scorePhase(c) + '<span class="sv" style="color:' + scC + ';">' + sc + '</span>' + _scoreBar(sc, scC) + '<span style="font-size:12px;color:var(--muted);margin-left:3px;">MOM</span></div></td>';
+    } else {   /* the Rotator Score: every coin for Pro, the 10 biggest for free */
       col24  = '<td class="pc" data-label="24H">' + pctSpan(c.p24) + '</td>';
       col7   = '<td class="pc" data-label="7D">' + pctSpan(c.p7)  + '</td>';
       col14  = '<td class="pc" data-label="14D">' + pctSpan(c.p14) + '</td>';
       col30  = '<td class="pc" data-label="30D">' + pctSpan(c.p30) + '</td>';
-      colScore = '<td class="r" data-label="SCORE"><div class="sw">' + _scorePhase(c) + '<span class="sv" style="color:' + scC + ';">' + sc + '</span>' + _scoreBar(sc, scC) + '</div></td>';
+      colScore = !open ? _scoreLockCell : '<td class="r" data-label="SCORE"><div class="sw">' + (isPro ? _scorePhase(c) : '') + '<span class="sv" style="color:' + scC + ';">' + sc + '</span>' + _scoreBar(sc, scC) + '</div></td>';
     }
 
     var _lv = _lens ? _lens.get(c) : null;
@@ -2045,6 +2090,7 @@ function renderTable() {
   }).join('');
 
   body.innerHTML = html;
+  _coinsLockLine();
   if (typeof renderLensRail === 'function') renderLensRail();
 }
 
@@ -2064,6 +2110,7 @@ function renderCoinSel() {
 
 /* Sort column click */
 function setSort(tf) {
+  if (tf === 0 && !isPro) { openPro(); return; }   /* sorting by score needs every score */
   sortTF = tf;
   ['24','7','14','30','score'].forEach(function(k) {
     var th = document.getElementById('th-' + k);

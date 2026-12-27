@@ -25,20 +25,21 @@
       dated, today's price otherwise). Paper tiles live in this browser
       only (localStorage 'rot_paper'), sit apart from real holdings, and
       never feed the Portfolio Signal or the daily held-coin record.
-      Free: 2 paper trades. Pro: 20.
+      Pro only since 2026-12-27 (promptove/180), up to 20. Trades saved
+      while it was free stay in the browser and come back with Pro.
 ══════════════════════════════════════════════════════════════════ */
 
 var _signSince = {};          /* SYM → [rows from turn_signs_since] */
 var _signSinceLast = null;    /* last completed close the rows run to */
 var PAPER_KEY = 'rot_paper';
-var PAPER_FREE = 2, PAPER_PRO = 20;
+var PAPER_FREE = 0, PAPER_PRO = 20;
 
 async function loadSignSince() {
-  if (typeof SUPA_URL === 'undefined') return;
+  if (typeof SUPA_URL === 'undefined' || !isPro) return;
   try {
     var r = await fetch(SUPA_URL + '/rest/v1/rpc/turn_signs_since', {
       method: 'POST',
-      headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' },
+      headers: proHeaders({ 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY, 'Content-Type': 'application/json' }),
       body: JSON.stringify({ p_days: 30 })
     });
     if (!r.ok) return;
@@ -182,6 +183,11 @@ function renderPaperTrades() {
   var host = document.getElementById('paper-trades');
   if (!host) return;
   var list = _paperLoad();
+  if (!isPro) {
+    host.innerHTML = '<div class="paper-hd"><span>PAPER TRADES</span></div>'
+      + _tdProLock('What if you had bought? Up to 20 what-if trades, followed from the day you pick, are part of Pro.');
+    return;
+  }
   if (!list.length) {
     host.innerHTML = '<div class="paper-hd"><span>PAPER TRADES</span><span class="paper-n">0/' + (isPro ? PAPER_PRO : PAPER_FREE) + '</span></div>'
       + '<div class="paper-empty">Open a coin, expand a turn sign and tap “Track from this sign” to see how it would have done if you had bought then. Paper trades never count as holdings.</div>';

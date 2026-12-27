@@ -20,8 +20,9 @@
       Same reader, same words, same tested record: the list can never say
       something the coin window does not. Coins Binance has flagged
       (delisting, not trading, Monitoring tag) are left out, like every
-      other list that could read as a suggestion. Free: the top 2 of each
-      group. Pro: all of them.
+      other list that could read as a suggestion. Free (2026-12-27):
+      about how many there are and one example each way, from
+      board_free(). Pro: all of them.
 
    2. ALERTS FOR YOUR COINS (#coin-alerts, YOURS section, and the bell)
       What changed on the coins you hold and watch, since you last looked:
@@ -29,9 +30,8 @@
         · a big unlock due within 30 days
         · a new turn-up or cooling sign
         · a sharp move in Bitcoin or Ether ETF flows, if you hold them
-      Exchange and unlock warnings are free: they protect money already
-      held, and the holding tile shows them free anyway. Turn signs and
-      ETF alerts are Pro. "New" is remembered in this browser only
+      Exchange warnings are free: they protect money already held.
+      Unlocks (since 2026-12-27), turn signs and ETF alerts are Pro. "New" is remembered in this browser only
       (localStorage), since Rotator has no accounts. Pro can also turn on
       browser notifications, which fire while Rotator is open in a tab,
       and link Telegram for direct messages (see _twTgConnect below and
@@ -61,6 +61,16 @@ function _twTested(s) {
 
 function _twScan() {
   var up = [], down = [];
+  if (!isPro) {
+    /* One example each way and the counts. The counts are a lower bound
+       (the server's short version of the scan), so they read "about". */
+    var F = freeSigns();
+    if (F) {
+      if (F.up.c) up.push({ c: F.up.c, signs: [{ title: F.up.title }], other: [], tested: false });
+      if (F.down.c) down.push({ c: F.down.c, signs: [{ title: F.down.title }], other: [], tested: false });
+    }
+    return { up: up, down: down, free: true, n: F ? { up: F.up.n, down: F.down.n } : { up: 0, down: 0 } };
+  }
   if (typeof coins === 'undefined' || typeof _tdSigns !== 'function') return { up: up, down: down };
   coins.forEach(function (c) {
     if (!_twEligible(c)) return;
@@ -276,11 +286,28 @@ window.addEventListener('resize', function () {
   }, 250);
 });
 
+/* The free view: how many, one example each way, and what Pro adds. */
+function _twFreeHtml(R) {
+  var col = function (dir, list, n, title, empty) {
+    return '<div class="tw-col"><div class="tw-col-hd ' + dir + '">' + title + (n ? ' <span class="tw-n">about ' + n + '</span>' : '') + '</div>'
+      + (list.length ? list.map(function (r) { return _twRow(r, dir); }).join('') : '<div class="tw-empty">' + empty + '</div>') + '</div>';
+  };
+  return '<div class="tw-hd"><span class="tw-title">Turn signs across the market</span></div>'
+    + '<div class="tw-sub"><span>Coins whose trend may be changing. One example each way.</span></div>'
+    + '<div class="tw-cols">'
+    + col('up', R.up, R.n.up, '▲ Lagged, turn-up signs', 'No lagging coin shows a turn-up sign right now.')
+    + col('down', R.down, R.n.down, '▼ Ran ahead, cooling signs', 'No leading coin shows a cooling sign right now.')
+    + '</div>'
+    + proCard('Every coin that may be turning', ['Both full lists, with the signs behind each coin',
+        'What each coin did since its sign appeared', 'A Telegram message when a coin you follow gets a new sign']);
+}
+
 function renderTurnScan() {
   var host = document.getElementById('turn-scan');
   if (!host) return;
   _twWatchSize(host);
   var R = _twScan();
+  if (R.free) { host.innerHTML = _twFreeHtml(R); return; }
   var E = (typeof ROTATOR_EVIDENCE !== 'undefined' && ROTATOR_EVIDENCE.turnSignals) || null;
   var trust = E && E.rsiQuickReclaim
     ? 'None of these signs has passed its test yet. The closest, the quick RSI bounce, beat the market '
@@ -341,12 +368,12 @@ function _twAlerts() {
     var line = (window.RotatorEngine && window.RotatorEngine.UNLOCK_PENDING_PCT != null) ? window.RotatorEngine.UNLOCK_PENDING_PCT : 5;
     if (pct != null && pct > line) {
       var when = u.next_unlock_at ? String(u.next_unlock_at).slice(0, 10) : '';
-      /* Amount and date free since 2026-10-10 (Daniel: Pro sells personal alerts, not data). */
-      out.push(Object.assign({ key: c.sym + '|unlock|' + when, kind: 'unlock', pro: false, sev: 2,
+      /* Pro since 2026-12-27 (promptove/180). */
+      out.push(Object.assign({ key: c.sym + '|unlock|' + when, kind: 'unlock', pro: true, sev: 2,
         title: pct.toFixed(1) + '% of supply unlocks within 30 days',
         detail: when ? 'Next unlock ' + when + '.' : 'New supply reaching the market can weigh on price.' }, base));
     }
-    if (!c.isStock && !c.isStable && typeof _tdSigns === 'function') {
+    if (isPro && !c.isStock && !c.isStable && typeof _tdSigns === 'function') {
       var S; try { S = _tdSigns(c); } catch (e) { S = null; }
       if (S) {
         S.up.concat(S.down).forEach(function (s) {
@@ -428,7 +455,8 @@ function renderCoinAlerts() {
   if (!host) return;
   if (!_twMyCoins().length && !_twPairs.list.length) {
     host.innerHTML = '<div class="ca-hd"><span class="ca-title">🔔 Alerts for your coins</span></div>'
-      + '<div class="ca-empty">Exchange warnings, big unlocks and new turn signs for your coins show up here.</div>'
+      + '<div class="ca-empty">' + (isPro ? 'Exchange warnings, big unlocks and new turn signs for your coins show up here.'
+          : 'Binance warnings for your coins show up here. Big unlocks and new turn signs are part of Pro.') + '</div>'
       /* Phones have no bell (it is in the desktop top bar), so the empty
          panel opens the same window: what the alerts are, and the bot. */
       + (typeof rotShowAlertsIntro === 'function'
@@ -449,7 +477,7 @@ function renderCoinAlerts() {
     + (fresh.length ? '<button type="button" class="ca-act" onclick="_twMarkRead()">Mark all read</button>' : '') + '</div>'
     + (rows || '<div class="ca-empty">Nothing to flag on your coins right now.</div>')
     + (locked ? '<button type="button" class="ca-lock" onclick="openPro()">⚡ ' + locked + (locked === 1
-        ? ' potential turn sign or ETF alert on your coins. See it with Pro' : ' potential turn signs or ETF alerts on your coins. See them with Pro')
+        ? ' more alert on your coins. See it with Pro' : ' more alerts on your coins. See them with Pro')
         + '</button>' : '')
     /* Framing (Daniel, 2026-10-10): a turn sign is a possibility, never a
        reason to go all in. Shown whenever there is something to act on. */
@@ -458,7 +486,7 @@ function renderCoinAlerts() {
         ? _twTgFoot()
           + '<button type="button" class="ca-act" onclick="_twToggleNotify()">' + (notifyOn ? '🔕 Turn off browser notifications' : '🔔 Notify me in this browser') + '</button>'
           + '<span>Browser notifications fire while Rotator is open in a tab. "New" is remembered in this browser.</span>'
-        : '<span>Exchange and unlock warnings are free. Pro adds turn signs, ETF alerts, saved swap pair alerts, Telegram messages and browser notifications.</span>')
+        : '<span>Binance warnings are free. Pro adds big unlocks, turn signs, ETF alerts, saved swap pair alerts, Telegram messages and browser notifications.</span>')
     + '</div>';
   _twTgSync(false);
 }

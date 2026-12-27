@@ -159,8 +159,11 @@ var RatioTracker = (function() {
   }
 
   /* ── Persistence ─────────────────────────────────────────────── */
-  function savePair(){ try{ localStorage.setItem(LS_PAIR,JSON.stringify({from:S.from,to:S.to})); }catch(e){} }
-  function loadPair(){ try{ var r=localStorage.getItem(LS_PAIR); if(r) return JSON.parse(r); }catch(e){} return null; }
+  /* Any pair is Pro since 2026-12-27 (promptove/180). Free uses the pair the
+     tool opens on, and a pair saved with Pro is kept, not overwritten. */
+  function _pro(){ try{ return !!isPro || (typeof loadPro==='function' && !!loadPro()); }catch(e){ return false; } }
+  function savePair(){ if(!_pro()) return; try{ localStorage.setItem(LS_PAIR,JSON.stringify({from:S.from,to:S.to})); }catch(e){} }
+  function loadPair(){ if(!_pro()) return null; try{ var r=localStorage.getItem(LS_PAIR); if(r) return JSON.parse(r); }catch(e){} return null; }
   function loadSaved(){ try{ var r=localStorage.getItem(LS_SAVED); if(r) S.saved=JSON.parse(r); }catch(e){} if(!Array.isArray(S.saved)) S.saved=[]; }
   /* Saved pairs feed the pair alerts (promptove/111): tell the bell and
      the Telegram sync in js/turn-watch.js whenever the list changes. */
@@ -1026,8 +1029,7 @@ var RatioTracker = (function() {
   var _pickerOpenTime = 0;
 
   function _openPicker(mode){
-    /* Any pair is free (2026-10-11, Daniel: data stays free). What Pro
-       adds here is the personal alert on a saved pair (_pairAlertRow). */
+    if(!_pro()){ if(typeof openPro==='function') openPro(); return; }
     _pickerMode = mode;
     var panel = $('rt-picker-panel'); if(!panel) return;
     var title = $('rt-picker-title'); if(title) title.textContent='Select '+mode.toUpperCase()+' asset';
@@ -1182,7 +1184,7 @@ var RatioTracker = (function() {
     loadAll:function(force){loadAll(force!==undefined?force:true);},
     onFromChange:onFromChange, onToChange:onToChange, calcSwap:calcSwap,
     swapPair:swapPair,
-    _loadFav:loadFavourite, _removeFav:removeFavourite, _setTarget:setTarget, _setCross:setCross,
+    _loadFav:function(f,t){ if(!_pro()){ if(typeof openPro==='function') openPro(); return; } loadFavourite(f,t); }, _removeFav:removeFavourite, _setTarget:setTarget, _setCross:setCross,
     _openPicker:_openPicker, _closePicker:_closePicker, _pickerFilter:_pickerFilter, _pickerSelect:_pickerSelect,
     /* Redraw with the current theme's palette (ui.js, on a theme switch). */
     redraw:function(){ if(S.series&&S.series.length) renderChart(S.series); },
