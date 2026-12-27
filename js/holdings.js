@@ -1091,7 +1091,7 @@ function _drawHoldingChart(box, c, rows) {
   var avg = h && Number(h.avg) > 0 ? Number(h.avg) : null;
   /* RSI back above 30, closed days only (see _hcReclaims). */
   var EVR = (typeof ROTATOR_EVIDENCE !== 'undefined' && ROTATOR_EVIDENCE.rsiReclaim) || null;
-  var rcl = EVR ? _hcReclaims(rows.filter(function(p) { return p.t < today; })) : {};
+  var rcl = EVR && isPro ? _hcReclaims(rows.filter(function(p) { return p.t < today; })) : {};
   var rcKind = function(nb) { return nb <= EVR.quick.maxDaysBelow ? 'quick' : nb >= EVR.slow.minDaysBelow ? 'slow' : 'mid'; };
   var rcTxt = function(nb) { return 'RSI back above 30 after ' + nb + (nb === 1 ? ' day' : ' days') + ' below'; };
   var vals = pts.map(function(p) { return p.v; });

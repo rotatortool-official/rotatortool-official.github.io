@@ -45,7 +45,7 @@ var TUT_STEPS = [
     "pos": "center",
     "title": "Welcome to Rotator",
     "p": [
-      "Rotator scores 250 coins every 15 minutes, shows what the market is doing today, and warns you before delistings and unlocks.",
+      "Rotator scores 250 coins every 15 minutes, shows what the market is doing today, and warns you when Binance delists a coin you follow.",
       "Every claim comes with its evidence. When a rule does no better than a random pick, Rotator says so."
     ],
     "note": "A one-minute tour. Close it any time with ✕."
@@ -83,7 +83,8 @@ var TUT_STEPS = [
     "goto": "sec-rotation",
     "title": "Momentum — turn signs",
     "p": [
-      "Coins that lagged and now show signs of turning up, and coins that ran ahead and now show signs of cooling. Tap a coin to see why."
+      "Coins that lagged and now show signs of turning up, and coins that ran ahead and now show signs of cooling.",
+      "You see how many coins there are and one example of each kind. **Pro** shows both full lists."
     ],
     "note": "Signs, not forecasts."
   },
@@ -97,7 +98,7 @@ var TUT_STEPS = [
     "title": "My holdings — what you hold",
     "p": [
       "Add a coin with its amount and price. It stays in this browser, with **no account**.",
-      "You see your profit or loss, the coin's score, and an **amber warning** before a delisting or a big unlock."
+      "You see the price, the value and an **amber warning** when Binance delists the coin. **Pro** adds big unlocks, turn signs and the chart."
     ],
     "note": "Free: 2 coins · Pro: 10."
   },
@@ -110,7 +111,7 @@ var TUT_STEPS = [
     "agree": true,
     "title": "Coins — every tracked coin",
     "p": [
-      "All 250 coins, scored from **−50 to 100** on momentum, strength against BTC, gold and oil, and tokenomics. Tap a row for the breakdown."
+      "All 250 coins with their price and moves. Open a coin to see its score, from **−50 to 100**, based on momentum, strength against BTC, gold and oil, and tokenomics. **Pro** shows every score in one list."
     ],
     "warn": {
       "title": "NOT FINANCIAL ADVICE",
@@ -145,14 +146,14 @@ var TUT_STEPS = [
     "note": "The full record is on the track record page."
   },
 
-  /* 9. Pro — personal alerts (data is free since 2026-10-10) */
+  /* 9. Pro — personal alerts (advanced data is Pro since 2026-12-27) */
   {
     "target": "#pro-topbar-btn",
     "spot": ["#pro-topbar-btn", ".mob-topbar-pro"],
     "pos": "below",
-    "title": "⚡ Pro — your own alerts",
+    "title": "⚡ Pro — everything, and your own alerts",
     "p": [
-      "All the data is free. **Pro** sends it to you on Telegram: a briefing every Monday and Thursday about your coins, and a warning before an unlock on a coin you hold."
+      "The market today is free. **Pro** opens the full lists and the reasons behind each score, and sends you messages on Telegram: a briefing about your coins every Monday and Thursday, and a warning before an unlock on a coin you hold."
     ],
     "note": "From $20 in crypto, 1 week for each friend who joins, or a Pro code (Rotator Weekly subscribers get 2 weeks)."
   },
@@ -594,6 +595,7 @@ var PRO_TUT_STEPS = [
     "open": "holdings",
     "title": "10 coins and fuller alerts",
     "p": [
+      "Every score, sign and list on the board is open for you now.",
       "Track **10 coins** instead of 2, and up to 20 paper trades. Your alerts now add new turn signs and sharp ETF moves."
     ]
   },

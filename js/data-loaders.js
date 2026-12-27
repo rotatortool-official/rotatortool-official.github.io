@@ -4750,7 +4750,7 @@ function _tdFreeWindow(c) {
       ? '<div class="td-score-num-val" style="color:' + scoreColor(v.score) + ';">' + Math.round(v.score) + '</div><div class="td-score-num-lbl">/ ' + (c.isStock ? 70 : 100) + '</div>'
       : '<div class="td-score-num-val">—</div>';
     if (ok && accent) accent.style.background = scoreColor(v.score);
-    bars.innerHTML = wk + (ok && v.pct != null && !c.isStock ? '<div class="td-free-row"><span>Higher score than</span><b>' + Math.round(v.pct) + '% <i>of coins</i></b></div>' : '')
+    bars.innerHTML = wk + (ok && v.pct != null && !c.isStock ? '<div class="td-free-row"><span>Higher score than</span><b>' + Math.min(99, Math.round(v.pct)) + '% <i>of coins</i></b></div>' : '')
       + (ok ? '<div class="td-free-how">How a coin has done against the rest. It describes the past, not the future.</div>'
             : '<div class="td-free-how">' + (v === undefined ? 'The score could not load. Close the coin and open it again.' : 'Rotator has no score for this coin.') + '</div>');
   });

@@ -95,7 +95,7 @@
       a = mk ? 'Фјучерс облози од ' + usd(all) + ' беа присилно затворени за ' + h + (h === 1 ? ' час, ' : ' часа, ') + share + '% од нив облози на ' + (longs ? 'раст.' : 'пад.')
              : usd(all) + ' of futures bets were closed by force in ' + h + (h === 1 ? ' hour, ' : ' hours, ') + share + '% of them bets on a ' + (longs ? 'rise.' : 'fall.');
     }
-    out.deriv = { q: mk ? 'Чии облози беа присилно затворени?' : 'Whose bets were closed by force?', a: a, go: mk ? 'Види ја мапата' : 'See the map', k: 'liq' };
+    out.deriv = { q: mk ? 'Чии облози беа присилно затворени?' : 'Whose bets were closed by force?', a: a, go: (typeof isPro !== 'undefined' && isPro) ? (mk ? 'Види ја мапата' : 'See the map') : (mk ? 'Види го вкупниот износ' : 'See the total'), k: 'liq' };
 
     /* My holdings */
     var ids = {}; (d.mine || []).forEach(function (x) { if (x) ids[String(x)] = 1; });

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rotator — Видете каде се врти крипто капиталот</title>
-<meta name="description" content="Rotator е бесплатен крипто-пазар за трговците на Binance. Тој пресметува околу 250 монети на секои 15 минути, ги следи парите, ги следи вашите монети и ги прикажува сите резултати, добри или лоши. Без паричник, без сметка.">
+<meta name="description" content="Rotator е крипто-пазарен пулс за трговците на Binance. Денешниот пазар и резултатот на секоја монета се бесплатни. Pro прикажува секој резултат, знак и листа, со известувања за вашите монети на Telegram. Без паричник, без сметка.">
 <meta name="msvalidate.01" content="54F37068CD1BAAC5216ADDFA08203751"><!-- Bing Webmaster Tools ownership (2026-11-20): never remove -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rotatortool.com/mk/">
@@ -31,17 +31,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rotator">
 <meta property="og:title" content="Rotator — видете каде се врти крипто капиталот">
-<meta property="og:description" content="Бесплатно следење на on-chain движењето на парите и длабинска анализа на секој токен на Binance на секои 15 минути. Без паричник, без сметка.">
+<meta property="og:description" content="Видете каде се движат парите денес и резултатот на секоја монета на Binance, освежен на секои 15 минути. Без паричник, без сметка.">
 <meta property="og:url" content="https://rotatortool.com/mk/">
 <meta property="og:image" content="https://rotatortool.com/og-card.png?v=20261011">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and free Telegram alerts. Money moves. Be there first. rotatortool.com">
+<meta property="og:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and a free Telegram channel. Money moves. Be there first. rotatortool.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rotator — видете каде се врти крипто капиталот">
-<meta name="twitter:description" content="Бесплатно следење на on-chain движењето на парите и длабинска анализа на секој токен на Binance на секои 15 минути. Без паричник, без сметка.">
+<meta name="twitter:description" content="Видете каде се движат парите денес и резултатот на секоја монета на Binance, освежен на секои 15 минути. Без паричник, без сметка.">
 <meta name="twitter:image" content="https://rotatortool.com/og-card.png?v=20261011">
-<meta name="twitter:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and free Telegram alerts. Money moves. Be there first. rotatortool.com">
+<meta name="twitter:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and a free Telegram channel. Money moves. Be there first. rotatortool.com">
 <!-- HOME PAGE since 2026-10-20 (Daniel: "make the landing page the home
      page for everyone and move the board to its own address"). The board
      lives at board.html. Links that were meant for the board keep working:
@@ -104,7 +104,7 @@
  {"@type":"Organization","@id":"https://rotatortool.com/#org","name":"Rotator","alternateName":["Rotator Tool","Rotator Crypto"],"url":"https://rotatortool.com/","logo":"https://rotatortool.com/icon-512.png",
   "sameAs":["https://t.me/rotatortool","https://x.com/RotatorTool","https://www.instagram.com/rotatortool/","https://www.youtube.com/@RotatorTool","https://rotatortool.substack.com/","https://www.facebook.com/profile.php?id=61595578521148","https://www.tiktok.com/@rotatortool.com","https://www.threads.com/@rotatortool"]},
  {"@type":"WebApplication","name":"Rotator","url":"https://rotatortool.com/board.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "description":"Free crypto market pulse for Binance: 250 coins and tokenized stocks scored every 15 minutes, ETF flows, stablecoins, unlocks and delisting warnings."}
+  "description":"Crypto market pulse for Binance: 250 coins and tokenized stocks scored every 15 minutes, ETF flows, stablecoins, unlocks and delisting warnings."}
 ]}
 </script>
 <link rel="icon" href="../icon-192.png" type="image/png">
@@ -904,6 +904,48 @@ html:is([lang="ar"],[lang="ur"]) .td-hint{letter-spacing:0;font-family:var(--ui)
   .co-arr,.pb-bell,.play-cue,.live::before,.cf-bar i,.lq.hl,.scroll-cue i::after,.scroll-cue svg{animation:none !important;}
 }
 </style>
+<style>
+/* PALETTE 60/30/10, light theme (2026-11-24, "Green"): Bone 60 / Bottle Green 30 /
+   Vermilion 10 on CTA buttons only. Board copy in styles.css (end). */
+:root.light{
+  --pl-bg:#EFE7DA; --pl-card:#F8F4EC; --pl-deep:#E4D9C6;
+  --pl-dark:#0F372B; --pl-dark2:#174A3A; --pl-ink:#12261F; --pl-mute:#4E5F56;
+  --pl-on-dark:#EFE7DA; --pl-on-dark-mute:rgba(239,231,218,.62);
+  --pl-acc:#E8392B; --pl-acc2:#F04A3C;
+  --bg:var(--pl-bg); --bg2:var(--pl-deep); --text:var(--pl-ink); --muted:var(--pl-mute); --dim:var(--pl-mute);
+  --gold:var(--pl-dark); --gold2:var(--pl-dark2); --gold-ink:var(--pl-dark);
+  --panel:var(--pl-card); --panel-b:rgba(28,28,28,.10); --card:var(--pl-card);
+  --glow-a:transparent; --glow-b:transparent;
+}
+:root.light .top{
+  background:var(--pl-dark) !important; color:var(--pl-on-dark);
+  --text:var(--pl-on-dark); --muted:var(--pl-on-dark-mute); --dim:var(--pl-on-dark-mute);
+  --panel:rgba(255,255,255,.08); --panel-b:rgba(255,255,255,.16); --gold-ink:var(--pl-on-dark);
+}
+:root.light .top .btn-ghost{background:rgba(255,255,255,.08) !important; color:var(--pl-on-dark) !important; border-color:rgba(255,255,255,.18) !important;}
+:root.light h1, :root.light h2{color:var(--pl-dark);}
+:root.light .grad{background-image:none !important; -webkit-text-fill-color:var(--pl-dark); color:var(--pl-dark);}
+:root.light :is(.btn-gold, .btn-tg, .ans-cta, .te-go, .ev-go){
+  background:var(--pl-acc) !important; color:#fff !important; border-color:var(--pl-acc) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.12) !important; text-shadow:none !important;
+}
+:root.light :is(.btn-gold, .btn-tg, .ans-cta, .te-go, .ev-go):hover{background:var(--pl-acc2) !important;}
+</style>
+<style>
+/* DARK PALETTE (2026-11-24): same as the board (styles.css end): base #0A0C10,
+   cards #12151C, text #E8EEF6, muted #7A8BA3, up #34D399, down #F87171, gold
+   #F0B429 on call-to-action buttons only. */
+:root:not(.light){
+  --bg:#0A0C10; --bg2:#0E1117; --card:#12151C; --panel:rgba(232,238,246,.035); --panel-b:rgba(232,238,246,.09);
+  --text:#E8EEF6; --muted:#7A8BA3; --dim:#7A8BA3;
+  --gold:#F0B429; --gold2:#F6C24A; --gold-ink:#E8EEF6;
+  --green:#34D399; --red:#F87171;
+  --glow-a:transparent; --glow-b:transparent;
+}
+:root:not(.light) .grad{background-image:none !important; -webkit-text-fill-color:#E8EEF6; color:#E8EEF6;}
+:root:not(.light) :is(.btn-gold, .ans-cta, .te-go, .ev-go){background:#F0B429 !important; color:#14110A !important; border-color:#F0B429 !important; box-shadow:0 6px 18px rgba(0,0,0,.35) !important;}
+:root:not(.light) :is(.btn-gold, .ans-cta, .te-go, .ev-go):hover{background:#F6C24A !important;}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1164,24 +1206,26 @@ document.addEventListener('click', function (e) {
 <section class="plans" id="plans" style="padding-top:60px">
   <div class="plans-in">
     <div class="eyebrow" style="justify-content:center">Што добивате</div>
-    <h2>Бесплатно за користење. <span class="grad">Pro кога сакате да ви биде испратено.</span></h2>
+    <h2>Гледањето е бесплатно. <span class="grad">Целосниот преглед доаѓа со Rotator Pro.</span></h2>
     <p class="plans-sub">Rotator прикажува релевантни податоци за вашите монети, навреме, за да останете информирани и да одлучувате сами. Не продава сигнали за купување или продавање.</p>
     <div class="plan-cols">
       <div class="plan">
         <div class="plan-hd"><div class="ph-k">Бесплатно</div><div class="ph-v">$0</div><div class="ph-d">на сајтот, без сметка</div></div>
         <ul>
-          <li>Секој резултат, знак и плочка</li>
-          <li>Денес, Текови на пари, Моментум и Ликвидации</li>
-          <li>Отклучувања, откупи и согорувања</li>
-          <li>Размена и отклучување предупредувања за вашите монети</li>
-          <li>2 позиции и алатката Rotator Tool</li>
+          <li>Денес: целиот крипто пазар на една страница</li>
+          <li>Цена, графикон и Rotator резултат на која било криптовалута, по една монета одеднаш</li>
+          <li>Текови на средства: главните бројки и 3-те најголеми отклучувања на токени</li>
+          <li>Следете 2 ваши крипто монети и добијте предупредување кога Binance ќе ја отстрани едната од нив</li>
           <li>Јавен канал на Telegram: настани на целото пазарно подрачје и понеделнички пулс</li>
         </ul>
         <a class="btn btn-gold" href="../board.html">Влез кон табелите</a>
       </div>
       <div class="plan pro">
-        <div class="plan-hd"><div class="ph-k">Pro</div><div class="ph-d">испратено до вас на Telegram</div></div>
+        <div class="plan-hd"><div class="ph-k">Pro</div><div class="ph-d">сè вклучено, плус известувања на Telegram</div></div>
         <ul>
+          <li><strong>Секој резултат во еден список</strong>, со деловите што го сочинуваат секој резултат</li>
+          <li><strong>Секоја криптовалута чиј тренд на цената може да се менува</strong>, со RSI, златен крст и крст на смртта, фандинг и отворен интерес</li>
+          <li><strong>Сите отклучувања на токени, откупи и согорувања на токени</strong>, историја на паричните текови и ликвидации за секоја монета</li>
           <li><strong>Личен брифинг</strong> на <strong>Telegram</strong> за вашите монети, понеделник и четврток</li>
           <li><strong>Отклучување предупредување</strong>, 3+ дена однапред</li>
           <li><strong>Изземање од листа, известувања за цена и swap-парови</strong>, во рок од еден час</li>
@@ -1233,7 +1277,7 @@ document.addEventListener('click', function (e) {
           <p class="step" data-at="0">Додајте што поседувате. <strong>Без паричник, без клуч од размена, без сметка.</strong> Останува во вашиот прелистувач.</p>
           <p class="step" data-at=".3">Погледнете го вашиот микс на прв поглед: <strong>колку од вашите пари се во секоја монета</strong>, по тековни цени.</p>
           <p class="step" data-at=".5">И што направи: <strong>вредноста на вашата мешавина во последните 7 дена</strong>, час по час.</p>
-          <p class="step" data-at=".74">Предупредувањата ги следат вашите монети: <strong>отстранувања од листинг, големи отклучувања и знаци за пресврт</strong>, на таблата и во Telegram со Pro.</p>
+          <p class="step" data-at=".74">Добивате бесплатно предупредување кога Binance ја отстранува од листата криптовалута што ја следите. <strong>Со Rotator Pro исто така добивате предупредувања за големи отклучувања на токени и пресврти на трендовите.</strong></p>
         </div>
         <div class="cta-row"><a class="btn btn-gold" href="../board.html#sec-yours">Додај ги твоите монети ›</a></div>
       </div>
@@ -1404,7 +1448,7 @@ document.addEventListener('click', function (e) {
   </div>
   <div class="cc-row cc-unlock"><div class="cc-lb">Претстојно отклучување</div><div id="ccUnlock"></div></div>
   <div class="cc-row"><div class="cc-lb">Знаци оваа недела</div><div id="ccSigns"></div></div>
-  <div class="cc-row cc-foot">Секоја монета има ваква картичка на таблата. <strong>Известувањата за вашите монети се достапни со Pro.</strong></div>
+  <div class="cc-row cc-foot">Ова е пример. <strong>Со Rotator Pro го гледате овој преглед за секоја монета и добивате известувања за вашите монети.</strong></div>
 </div>
 <div class="tour-end" id="tourEnd" role="dialog" aria-modal="true" aria-labelledby="tourEndH" hidden>
   <div class="te-card">
@@ -1412,14 +1456,14 @@ document.addEventListener('click', function (e) {
     <div class="eyebrow" style="justify-content:center">Крај на турата</div>
     <h3 id="tourEndH">Како сакате да го користите Rotator?</h3>
     <div class="te-row">
-      <a class="te-opt" href="../board.html"><div class="te-k">Бесплатно</div><div class="te-v">$0</div><div class="te-d">Секој резултат и плочка на сајтот. Без сметка.</div><div class="te-go">Влез кон табелите &rarr;</div></a>
-      <a class="te-opt pro" href="../board.html#pro"><div class="te-k">Pro</div><div class="te-d">Лични известувања за вашите монети, испратени на Telegram.</div><div class="te-go">Добијте Pro →</div></a>
+      <a class="te-opt" href="../board.html"><div class="te-k">Бесплатно</div><div class="te-v">$0</div><div class="te-d">Крипто пазарот денес и Rotator резултатот на секоја монета. Не е потребна регистрација.</div><div class="te-go">Влез кон табелите &rarr;</div></a>
+      <a class="te-opt pro" href="../board.html#pro"><div class="te-k">Pro</div><div class="te-d">Rotator резултатот и тренд-знаците на секоја криптовалута, плус известувања преку Telegram за оние што ги следите.</div><div class="te-go">Добијте Pro →</div></a>
     </div>
     <button type="button" class="te-again" id="tourAgain">Погледнете ја турата повторно</button>
   </div>
 </div>
 <script src="../js/config.js?v=20261029y"></script>
-<script src="../js/topic.js?v=20261030c"></script>
+<script src="../js/topic.js?v=20261227a"></script>
 <script src="../js/scroll-scene.js?v=4"></script>
 <script>
 (function () {
@@ -1840,9 +1884,9 @@ document.addEventListener('click', function (e) {
      upcoming unlocks showcased, oversold/overbought, long to short ratio".
      Live rows, read-only, the same tables the board reads: the 7-day line,
      the newest score, RSI and trend (coin_technicals), the futures
-     long/short ratio (binance_futures_metrics; Derivatives is Pro on the
-     board, so the tile says PRO), the next unlock (token_unlocks) and this
-     week's signs (coin_events, the board's 3-day window). The coin comes
+     long/short ratio, the next unlock (token_unlocks) and this week's
+     signs. Since 2026-12-27 from landing_free(), which opens three big
+     coins as the example. The coin comes
      from the grid's first 24 (all show on phones), preferring one with a
      sign, an unlock ahead and futures data. Tour only (TOUR_SHOW.hero),
      so scrolling by hand keeps the opening screen as short as it is. */
@@ -1853,22 +1897,21 @@ document.addEventListener('click', function (e) {
     var syms = cand.map(function (o) { return o.c.symbol.toUpperCase(); }).join(',');
     Promise.all([
       TOPIC.cache('cg_markets_with_sparkline'),
-      TOPIC.get('coin_events', { event_date: 'gte.' + since, select: 'base_asset,event_type,detail', order: 'event_date.desc', limit: '400' }),
-      TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct,unlock30d_pct', limit: '1000' }),
-      TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-        var id = r && r[0] && r[0].run_id; if (id == null) return null;
-        return TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score' });
-      }),
-      TOPIC.get('coin_technicals', { base_asset: 'in.(' + syms + ')', select: 'base_asset,rsi14_daily,cross_state' }),
-      TOPIC.get('binance_futures_metrics', { base_asset: 'in.(' + syms + ')', select: 'base_asset,long_short_ratio' })
+      TOPIC.landing(),
+      TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct,unlock30d_pct', limit: '1000' })
     ]).then(function (res) {
       var spark = {}, evs = {}, unl = {}, sc = {}, tech = {}, fut = {};
       ((res[0] && res[0].data) || []).forEach(function (c) { if (c && c.sparkline_in_7d && c.sparkline_in_7d.price) spark[c.id] = c.sparkline_in_7d.price; });
-      (res[1] || []).forEach(function (e) { (evs[e.base_asset] = evs[e.base_asset] || []).push(e); });
       (res[2] || []).forEach(function (u) { unl[u.coin_id] = u; });
-      (res[3] || []).forEach(function (r) { if (r.score != null) sc[r.coin_id] = Number(r.score); });
-      (res[4] || []).forEach(function (t) { tech[t.base_asset] = t; });
-      (res[5] || []).forEach(function (f) { if (f.long_short_ratio != null) fut[f.base_asset] = Number(f.long_short_ratio); });
+      /* Three open example coins (landing_free, 2026-12-27): the same rows
+         for every other coin are Pro. */
+      ((res[1] && res[1].cards) || []).forEach(function (r) {
+        var s = String(r.coin_sym || '').toUpperCase();
+        if (r.score != null) sc[r.coin_id] = Number(r.score);
+        if (r.rsi != null || r.cross_state) tech[s] = { rsi14_daily: r.rsi, cross_state: r.cross_state };
+        if (r.ls != null) fut[s] = Number(r.ls);
+        if (r.ev) evs[s] = Array.isArray(r.ev) ? r.ev : [r.ev];
+      });
       var now = Date.now();
       function unlock(c) {
         var u = unl[c.id], at = u && u.next_unlock_at ? Date.parse(u.next_unlock_at) : NaN;
@@ -1879,7 +1922,7 @@ document.addEventListener('click', function (e) {
       cand.forEach(function (o) {
         var c = o.c, sym = c.symbol.toUpperCase(), sp = spark[c.id]; if (!sp || sp.length < 20) return;
         var pts = ((evs[sym] || []).length ? 3 : 0) + (unlock(c) ? 2 : 0) + (fut[sym] != null ? 1 : 0) + (tech[sym] ? 1 : 0) + (sc[c.id] != null ? 1 : 0);
-        if (pts > bestPts) { best = o; bestPts = pts; }
+        if (tech[sym] && pts > bestPts) { best = o; bestPts = pts; }
       });
       if (!best) return;
       var bs = best.c.symbol.toUpperCase();
@@ -2551,9 +2594,11 @@ document.addEventListener('click', function (e) {
   }
   function liquidations() {
     var vis = $('liq-vis');
-    var since = new Date(Date.now() - 24 * 3600e3).toISOString();
-    TOPIC.get('liquidations_hourly', { hour: 'gte.' + since, or: '(long_usd.gt.5000,short_usd.gt.5000)', select: 'symbol,long_usd,short_usd', limit: '5000' }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) return;
+    /* The 5 biggest coins and the rest as one block; by coin is Pro (2026-12-27). */
+    TOPIC.landing().then(function (F) {
+      var L = F && F.liq, rows = L && Array.isArray(L.top) ? L.top.slice() : [];
+      if (!rows.length) return;
+      if (L.rest && Number(L.rest.long_usd) + Number(L.rest.short_usd) > 0) rows.push({ symbol: 'OTHER', long_usd: L.rest.long_usd, short_usd: L.rest.short_usd });
       var by = {};
       rows.forEach(function (r) {
         var sym = String(r.symbol || '').replace(/USDT$|USDC$/, '');
@@ -2599,7 +2644,7 @@ document.addEventListener('click', function (e) {
           b.gr.style.opacity = String(1 - col);
           b.el.classList.toggle('hl', hl && i === 0);
         });
-        tot.innerHTML = '<b>' + TOPIC.usd(total * ease(seg(p, 0.02, 0.5))) + '</b>top ' + items.length + ' монети, само на Binance';
+        tot.innerHTML = '<b>' + TOPIC.usd(total * ease(seg(p, 0.02, 0.5))) + '</b>' + 'Сите монети, само Binance';
       }
       resize();
       S.add($('liq'), { render: render, resize: resize });
@@ -2615,12 +2660,10 @@ document.addEventListener('click', function (e) {
   function band(v) { return scoreColor(v); }
   function coinScores(C) {
     var vis = $('coins-vis');
-    TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-      var id = r && r[0] && r[0].run_id; if (id == null) return null;
-      return TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score,breakdown' });
-    }).then(function (items) {
+    TOPIC.landing().then(function (F) {
+      var items = F && F.scores;
       if (!Array.isArray(items) || !items.length) return;
-      var big = items.filter(function (it) { var c = C.byId[it.coin_id]; return c && c.image && !c.stable && c.market_cap_rank && c.market_cap_rank <= 150 && it.score != null; })
+      var big = items.filter(function (it) { var c = C.byId[it.coin_id]; return c && c.image && it.score != null; })
         .map(function (it) { return { c: C.byId[it.coin_id], v: Number(it.score), b: it.breakdown || {} }; })
         .sort(function (a, b) { return b.v - a.v; });
       if (big.length < 7) return;
@@ -3204,7 +3247,8 @@ document.addEventListener('click', function (e) {
 </script>
 <script>
 /* Check your coin (2026-10-30): one coin, answered from the board's own live
-   rows (score run, unlocks, this week's signs). Context, never a call. */
+   rows. The score comes one coin at a time (coin_free, 2026-12-27); this
+   week's signs are Pro. Context, never a call. */
 (function () {
   var form = document.getElementById('ask'); if (!form || typeof TOPIC === 'undefined') return;
   var inp = document.getElementById('ask-in'), ans = document.getElementById('ans'), data = null, bot = '';
@@ -3212,11 +3256,7 @@ document.addEventListener('click', function (e) {
     if (data) return data;
     data = Promise.all([
       TOPIC.coins(),
-      TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-        var id = r && r[0] && r[0].run_id; return id == null ? null : TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score' });
-      }),
       TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct', limit: '1000' }),
-      TOPIC.get('coin_events', { event_date: 'gte.' + TOPIC.isoDay(-7), select: 'base_asset,event_type,event_date', order: 'event_date.desc', limit: '600' }),
       TOPIC.cache('telegram_bot_info'),
       TOPIC.cache('etf_flows_summary'),
       TOPIC.cache('chain_flows_summary'),
@@ -3225,29 +3265,24 @@ document.addEventListener('click', function (e) {
       TOPIC.get('binance_symbol_tags', { tags: 'cs.{Monitoring}', select: 'base_asset', limit: '500' }).catch(function () { return null; }),
       TOPIC.get('binance_delisted_symbols', { status: 'eq.DELIST_ANNOUNCED', select: 'base_asset', limit: '500' }).catch(function () { return null; })
     ]).then(function (r) {
-      bot = r[4] && r[4].data && r[4].data.username || '';
+      bot = r[2] && r[2].data && r[2].data.username || '';
       /* Step 3 (2026-11-03): money that moved for this coin. ETF flows exist
          for BTC and ETH only; a chain's stablecoins count for that chain's own
          coin (the summary names it in `sym`). Other coins get no money line. */
-      var etf = r[5] && r[5].data || {}, chains = {};
-      ((r[6] && r[6].data && r[6].data.chains) || []).forEach(function (x) { if (x && x.sym) chains[String(x.sym).toUpperCase()] = x; });
-      var sc = {}, all = [], unl = {}, ev = {};
-      (r[1] || []).forEach(function (x) { if (x.score != null) { sc[x.coin_id] = Number(x.score); all.push(Number(x.score)); } });
-      (r[2] || []).forEach(function (u) { unl[u.coin_id] = u; });
-      (r[3] || []).forEach(function (e) { if (!ev[e.base_asset]) ev[e.base_asset] = e; });
+      var etf = r[3] && r[3].data || {}, chains = {};
+      ((r[4] && r[4].data && r[4].data.chains) || []).forEach(function (x) { if (x && x.sym) chains[String(x.sym).toUpperCase()] = x; });
+      var unl = {};
+      (r[1] || []).forEach(function (u) { unl[u.coin_id] = u; });
       var dl = document.getElementById('ask-list');
-      if (dl) dl.innerHTML = r[0].list.filter(function (c) { return sc[c.id] != null; }).slice(0, 200)
+      if (dl) dl.innerHTML = r[0].list.filter(function (c) { return c && c.id && c.symbol; }).slice(0, 200)
         .map(function (c) { return '<option value="' + TOPIC.esc(c.symbol.toUpperCase()) + '">' + TOPIC.esc(c.name) + '</option>'; }).join('');
       var mon = {}, dls = {};
-      (r[7] || []).forEach(function (x) { mon[String(x.base_asset).toUpperCase()] = 1; });
-      (r[8] || []).forEach(function (x) { dls[String(x.base_asset).toUpperCase()] = 1; });
-      return { coins: r[0], sc: sc, all: all, unl: unl, ev: ev, etf: etf, chains: chains, mon: mon, dls: dls, binOk: !!(r[7] && r[8]) };
+      (r[5] || []).forEach(function (x) { mon[String(x.base_asset).toUpperCase()] = 1; });
+      (r[6] || []).forEach(function (x) { dls[String(x.base_asset).toUpperCase()] = 1; });
+      return { coins: r[0], unl: unl, etf: etf, chains: chains, mon: mon, dls: dls, binOk: !!(r[5] && r[6]) };
     });
     return data;
   }
-  var SIGN = { golden_cross: 'golden cross: брзиот просек мина над бавниот', death_cross: 'death cross: брзиот просек падна под бавниот',
-    rsi_overbought: 'се загрева, RSI над 80', rsi_oversold: 'силно распродадено, RSI под 30', rsi_reclaim: 'RSI се врати над 30',
-    futures_long_crowded: 'долги позиции на фјучерси се трупаат', futures_short_crowded: 'се натрупуваат кратки позиции во фјучерси' };
   /* The card fills the screen below its own top and scrolls inside. */
   function fitAns() {
     if (ans.hidden) return;
@@ -3262,7 +3297,10 @@ document.addEventListener('click', function (e) {
     fitAns();
     load().then(function (d) {
       var c = d.coins.bySym[q] || d.coins.byId[q.toLowerCase()];
-      var s = c ? d.sc[c.id] : null;
+      return (c ? TOPIC.rpc('coin_free', { p_coin: c.id }) : Promise.resolve(null)).then(function (f) { return [d, c, f]; });
+    }).then(function (x) {
+      var d = x[0], c = x[1], s = x[2] && x[2].score != null ? Number(x[2].score) : null;
+      if (inp.value !== q) return;   /* another coin was asked meanwhile */
       if (!c || s == null) {
         /* Whole phrases with the value after a colon: translate.js translates
            each script string alone, so no sentence is split around a value. */
@@ -3271,8 +3309,7 @@ document.addEventListener('click', function (e) {
         return;
       }
       TOPIC.count('coin_check');
-      var sym = c.symbol.toUpperCase(), below = d.all.filter(function (v) { return v < s; }).length;
-      var pctl = Math.round(below / Math.max(1, d.all.length - 1) * 100);
+      var sym = c.symbol.toUpperCase(), pctl = Math.round(Number(x[2].pct) || 0);
       var col = typeof scoreColor === 'function' ? scoreColor(s) : 'var(--gold)';
       var p7 = c.price_change_percentage_7d_in_currency;
       var lines = [pctl >= 99 ? '<strong>' + 'Најсилната монета во моментов.' + '</strong>'
@@ -3287,8 +3324,6 @@ document.addEventListener('click', function (e) {
       if (d.binOk) lines.push(d.dls[sym] ? '⚠️ <strong>' + 'Binance објави дека ќе ја отстрани оваа монета од својот список.' + '</strong> <a href="/binance-delisting.html">' + 'Погледнете ја датата' + '</a>'
         : d.mon[sym] ? '⚠️ ' + 'Binance ознака за следење: Binance ја проценува оваа монета како поризична.' + ' <a href="/binance-delisting.html">' + 'Што значи тоа' + '</a>'
         : 'Binance: не е на листата со ознаки за следење, нема објавено отстранување од листата.');
-      var e = d.ev[sym];
-      if (e && SIGN[e.event_type]) lines.push('Оваа недела:' + ' ' + SIGN[e.event_type] + ' (' + TOPIC.day(e.event_date) + ')');
       var money = 0, ef = d.etf[sym], ch = d.chains[sym];
       if (ef && ef.sum5 != null) {
         money++;
@@ -3311,11 +3346,11 @@ document.addEventListener('click', function (e) {
         + '<details class="ans-why"><summary>' + 'ⓘ Што значат овие броеви' + '</summary><p>'
         + 'Оценката на Rotator е едно севкупно читање на монетата: нејзините движења на цената во последните 7 до 30 дена, како стои наспроти биткоин, златото и остатокот од пазарот, и нејзините отклучувања. Оди од -50 до 100.' + ' '
         + 'Процентот ја споредува таа оценка со секоја монета што ја следи Rotator.' + ' '
-        + 'Во таблата ги гледате и деловите посебно, како релативната сила, па тие бројки се разликуваат од оценката.'
+        + 'Со Rotator Pro исто така го гледате секој дел од резултатот одделно, како што е релативната сила. Затоа тие бројки се разликуваат од вкупниот резултат.'
         + '</p></details>'
         /* Step 2 (2026-11-03, Daniel: "a small glimpse into past 3 huge unlocks
            that happened in last month and their chart"): opens on a tap, so
-           nothing loads until asked (view unlocks_recent_top + 3 coins' candles). */
+           nothing loads until asked (unlocks_recent_free() + 3 coins' candles). */
         + '<details class="unx" id="unx"><summary>' + '🔓 Што се случи по 3-те најголеми отклучувања во последниот месец' + '</summary><div id="unx-body"></div></details>'
         /* Step 1 of the coin brief (Daniel, 2026-11-03: "we don't sell signals,
            we sell timely alerts"): the alerts Pro would send for THIS coin,
@@ -3345,7 +3380,7 @@ document.addEventListener('click', function (e) {
         + '<div class="cmp"><div class="ask-l">' + 'Споредете со друга монета што ја поседувате' + '</div>'
         + '<div class="ask-row"><input id="cmp-in" list="ask-list" maxlength="12" aria-label="Second coin" placeholder="' + 'Втора монета: ETH, BNB…' + '">'
         + '<button class="btn btn-ghost" type="button" id="cmp-go">' + 'Споредете' + '</button></div><div id="cmp-out"></div></div>'
-        + '<div class="ans-cta"><a class="btn btn-ghost" href="' + TOPIC.boardLink(sym, '/') + '">Целосна анализа</a></div>'
+        + '<div class="ans-cta"><a class="btn btn-ghost" href="' + TOPIC.boardLink(sym, '/') + '">Отвори во апликацијата</a></div>'
         + '<div class="ans-note">Што се случува сега, а не прогноза. Бесплатно, без сметка.</div>';
       var ux = document.getElementById('unx');
       ux.addEventListener('toggle', function () { if (ux.open) pastUnlocks(d); }, { once: true });
@@ -3369,7 +3404,7 @@ document.addEventListener('click', function (e) {
     var body = document.getElementById('unx-body'); if (!body) return;
     TOPIC.count('unlock_glimpse');
     body.innerHTML = '<div class="ans-note">' + 'Се вчитуваат најновите податоци…' + '</div>';
-    TOPIC.get('unlocks_recent_top', { select: 'coin_id,next_unlock_at,next_unlock_pct' }).then(function (rows) {
+    TOPIC.rpc('unlocks_recent_free').then(function (rows) {
       var list = (rows || []).map(function (r) { var c = d.coins.byId[r.coin_id]; return c ? { c: c, sym: c.symbol.toUpperCase(), at: r.next_unlock_at, pct: Number(r.next_unlock_pct) } : null; }).filter(Boolean);
       if (!list.length) { body.innerHTML = '<div class="ans-note">' + 'Нема големи отклучувања во последните 30 дена.' + '</div>'; return null; }
       var from = new Date(Math.min.apply(null, list.map(function (x) { return Date.parse(x.at); })) - 8 * 86400000).toISOString();

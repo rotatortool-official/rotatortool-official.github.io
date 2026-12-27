@@ -469,7 +469,7 @@
     right.insertBefore(hm, right.querySelector('.bt-learn') || right.firstChild);
   }
   var pc = document.createElement('div'); pc.className = 'rail-pro';
-  pc.innerHTML = '<div class="rp-t">Rotator <b>Pro</b></div><div class="rp-s">Personal alerts on your coins, sent to you on Telegram.</div>'
+  pc.innerHTML = '<div class="rp-t">Rotator <b>Pro</b></div><div class="rp-s">Every score, sign and list, and alerts about your coins on Telegram.</div>'
     + '<button type="button" class="rp-btn" onclick="openPro()">Get Pro</button>';
   rail.appendChild(pc);
   function proCard() { pc.style.display = (typeof isPro !== 'undefined' && isPro) ? 'none' : ''; }

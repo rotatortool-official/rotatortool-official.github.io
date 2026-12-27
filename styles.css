@@ -9029,11 +9029,13 @@ body.has-tabs #sec-record .rec-wip-btn{border-radius:10px;padding:8px 16px;backg
 .pro-card .td-pro-lock-btn:focus-visible,.td-pro-lock-btn:focus-visible{outline:2px solid var(--text);outline-offset:2px;}
 /* The short line, easier to read and to tap. */
 .td-pro-lock{border-style:solid;border-color:var(--bdr2);border-radius:12px;background:var(--bg3);padding:10px 12px;font-size:var(--fs-sm);}
+:root.light .td-pro-lock-btn{background:var(--pl-acc);color:#fff;}
+:root.light .td-pro-lock-btn:hover{background:var(--pl-acc2);filter:none;}
 .td-pro-lock .td-pro-lock-btn{min-height:36px;padding:0 14px;border-radius:8px;font-size:12.5px;}
 @media (hover:none),(max-width:860px){.td-pro-lock .td-pro-lock-btn{min-height:44px;}}
 .flow-lock{grid-column:1 / -1;width:100%;box-sizing:border-box;padding:0 18px 10px;}
 #cap-btc > .flow-lock{padding:0;flex-basis:100%;}
-#coins-lock{margin:0 0 12px;}
+#coins-lock{margin:0 0 12px;}@media (max-width:860px){#coins-lock{padding:0 20px;box-sizing:border-box;}}
 .sv-lock{display:inline-block;font-size:12px;opacity:.45;filter:grayscale(1);}
 .liq-free .liq-side{max-width:420px;}
 .liq-free .pro-card{max-width:640px;}

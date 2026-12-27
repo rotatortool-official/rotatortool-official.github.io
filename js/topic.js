@@ -7,7 +7,7 @@
    mk/kripto-denes.html.
 
    READ ONLY, and only rows the board already reads (no new pipeline):
-   coin_events / coin_technicals (crosses), etf_flows + market_cache
+   cross_counts() (crosses, counts only), etf_flows + market_cache
    'etf_flows_summary', token_unlocks, market_cache 'cg_markets_all'.
    Same public anon key as js/supabase.js; these pages do not load the
    board's 60 KB supabase.js because they need none of its Pro code.
@@ -32,6 +32,20 @@ var TOPIC = (function () {
       .catch(function () { return null; })
       .then(function (x) { if (t) clearTimeout(t); return x; });
   }
+
+  /* One of the free answers (pro_gates_1_*.sql, 2026-12-27): the rows
+     behind them are Pro. null on any failure, like get(). */
+  function rpc(name, body) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = ctl ? setTimeout(function () { ctl.abort(); }, 10000) : null;
+    return fetch(URL + 'rpc/' + name, { method: 'POST', body: JSON.stringify(body || {}),
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined
+    }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (x) { if (t) clearTimeout(t); return x; });
+  }
+  /* The landing page's example coins, scores and liquidations, read once. */
+  var _land = null;
+  function landing() { return _land || (_land = rpc('landing_free')); }
 
   /* A market_cache row's data, or null. */
   function cache(key) {
@@ -112,7 +126,7 @@ var TOPIC = (function () {
     } catch (e) {}
   }
 
-  return { count: count, get: get, cache: cache, coins: coins, esc: esc, usd: usd, usdM: usdM, price: price,
+  return { count: count, get: get, rpc: rpc, landing: landing, cache: cache, coins: coins, esc: esc, usd: usd, usdM: usdM, price: price,
            pct: pct, day: day, isoDay: isoDay, boardLink: boardLink, set: set };
 })();
 

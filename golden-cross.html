@@ -83,7 +83,7 @@
 </div></footer>
 
 <script src="js/config.js?v=20261029y"></script>
-<script src="js/topic.js"></script>
+<script src="js/topic.js?v=20261227a"></script>
 <script>
 /* Daniel, 2026-10-13: "golden cross is pro" and "keep the pro data off the
    pages". So this public page shows COUNTS only, never which coins: the
@@ -104,16 +104,14 @@
   }
 
   Promise.all([
-    T.get('coin_technicals', { select: 'cross_state', limit: '1000' }),
+    T.rpc('cross_counts'),
     T.get('coin_events', { event_type: 'in.(golden_cross,death_cross)', event_date: 'gte.' + T.isoDay(-30),
                            select: 'event_type', limit: '1000' })
   ]).then(function (res) {
     var tech = res[0], evs = res[1];
-    if (Array.isArray(tech)) {
-      var ng = 0, nd = 0;
-      tech.forEach(function (x) { if (x.cross_state === 'golden') ng++; else if (x.cross_state === 'death') nd++; });
-      T.set('st-golden', String(ng));
-      T.set('st-death', String(nd));
+    if (tech && tech.golden != null) {
+      T.set('st-golden', String(tech.golden));
+      T.set('st-death', String(tech.death));
     } else { T.set('st-golden', '—'); T.set('st-death', '—'); }
     if (!Array.isArray(evs)) { T.set('st-new', '—'); return; }
     var nGold = evs.filter(function (e) { return e.event_type === 'golden_cross'; }).length, nDeath = evs.length - nGold;

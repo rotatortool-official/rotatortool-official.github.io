@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rotator——一窥加密货币资本的流向</title>
-<meta name="description" content="Rotator是专为Binance交易者打造的免费加密货币市场动态监测工具。它每15分钟对约250种币种进行评分，追踪资金流向，监控您的持币情况，并如实展示所有结果——无论好坏。无需钱包，无需账户。">
+<meta name="description" content="Rotator 是专为币安交易者打造的加密货币市场动态追踪工具。今日行情及任何币种的评分均可免费查看。Pro 版会显示所有评分、信号和列表，并通过 Telegram 推送您持币的实时提醒。无需钱包，无需账户。">
 <meta name="msvalidate.01" content="54F37068CD1BAAC5216ADDFA08203751"><!-- Bing Webmaster Tools ownership (2026-11-20): never remove -->
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://rotatortool.com/zh/">
@@ -31,17 +31,17 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rotator">
 <meta property="og:title" content="Rotator——一窥加密货币资金流向">
-<meta property="og:description" content="免费追踪资金流向，每15分钟对每种Binance代币进行深度分析。无需钱包，无需账户。">
+<meta property="og:description" content="查看今日资金流向以及任何币安币的行情，每15分钟更新一次。无需钱包，无需账户。">
 <meta property="og:url" content="https://rotatortool.com/zh/">
 <meta property="og:image" content="https://rotatortool.com/og-card.png?v=20261011">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and free Telegram alerts. Money moves. Be there first. rotatortool.com">
+<meta property="og:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and a free Telegram channel. Money moves. Be there first. rotatortool.com">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rotator——一窥加密货币资金流向">
-<meta name="twitter:description" content="免费追踪资金流向，每15分钟对每种Binance代币进行深度分析。无需钱包，无需账户。">
+<meta name="twitter:description" content="查看今日资金流向以及任何币安币的行情，每15分钟更新一次。无需钱包，无需账户。">
 <meta name="twitter:image" content="https://rotatortool.com/og-card.png?v=20261011">
-<meta name="twitter:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and free Telegram alerts. Money moves. Be there first. rotatortool.com">
+<meta name="twitter:image:alt" content="Rotator, crypto market pulse for Binance: &quot;Where the money moves, in plain charts.&quot; over Bitcoin's last 6 months, with 250 coins scored every 15 min, ETF flows, stablecoins, unlocks, every flag published and a free Telegram channel. Money moves. Be there first. rotatortool.com">
 <!-- HOME PAGE since 2026-10-20 (Daniel: "make the landing page the home
      page for everyone and move the board to its own address"). The board
      lives at board.html. Links that were meant for the board keep working:
@@ -104,7 +104,7 @@
  {"@type":"Organization","@id":"https://rotatortool.com/#org","name":"Rotator","alternateName":["Rotator Tool","Rotator Crypto"],"url":"https://rotatortool.com/","logo":"https://rotatortool.com/icon-512.png",
   "sameAs":["https://t.me/rotatortool","https://x.com/RotatorTool","https://www.instagram.com/rotatortool/","https://www.youtube.com/@RotatorTool","https://rotatortool.substack.com/","https://www.facebook.com/profile.php?id=61595578521148","https://www.tiktok.com/@rotatortool.com","https://www.threads.com/@rotatortool"]},
  {"@type":"WebApplication","name":"Rotator","url":"https://rotatortool.com/board.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "description":"Free crypto market pulse for Binance: 250 coins and tokenized stocks scored every 15 minutes, ETF flows, stablecoins, unlocks and delisting warnings."}
+  "description":"Crypto market pulse for Binance: 250 coins and tokenized stocks scored every 15 minutes, ETF flows, stablecoins, unlocks and delisting warnings."}
 ]}
 </script>
 <link rel="icon" href="../icon-192.png" type="image/png">
@@ -904,6 +904,48 @@ html:is([lang="ar"],[lang="ur"]) .td-hint{letter-spacing:0;font-family:var(--ui)
   .co-arr,.pb-bell,.play-cue,.live::before,.cf-bar i,.lq.hl,.scroll-cue i::after,.scroll-cue svg{animation:none !important;}
 }
 </style>
+<style>
+/* PALETTE 60/30/10, light theme (2026-11-24, "Green"): Bone 60 / Bottle Green 30 /
+   Vermilion 10 on CTA buttons only. Board copy in styles.css (end). */
+:root.light{
+  --pl-bg:#EFE7DA; --pl-card:#F8F4EC; --pl-deep:#E4D9C6;
+  --pl-dark:#0F372B; --pl-dark2:#174A3A; --pl-ink:#12261F; --pl-mute:#4E5F56;
+  --pl-on-dark:#EFE7DA; --pl-on-dark-mute:rgba(239,231,218,.62);
+  --pl-acc:#E8392B; --pl-acc2:#F04A3C;
+  --bg:var(--pl-bg); --bg2:var(--pl-deep); --text:var(--pl-ink); --muted:var(--pl-mute); --dim:var(--pl-mute);
+  --gold:var(--pl-dark); --gold2:var(--pl-dark2); --gold-ink:var(--pl-dark);
+  --panel:var(--pl-card); --panel-b:rgba(28,28,28,.10); --card:var(--pl-card);
+  --glow-a:transparent; --glow-b:transparent;
+}
+:root.light .top{
+  background:var(--pl-dark) !important; color:var(--pl-on-dark);
+  --text:var(--pl-on-dark); --muted:var(--pl-on-dark-mute); --dim:var(--pl-on-dark-mute);
+  --panel:rgba(255,255,255,.08); --panel-b:rgba(255,255,255,.16); --gold-ink:var(--pl-on-dark);
+}
+:root.light .top .btn-ghost{background:rgba(255,255,255,.08) !important; color:var(--pl-on-dark) !important; border-color:rgba(255,255,255,.18) !important;}
+:root.light h1, :root.light h2{color:var(--pl-dark);}
+:root.light .grad{background-image:none !important; -webkit-text-fill-color:var(--pl-dark); color:var(--pl-dark);}
+:root.light :is(.btn-gold, .btn-tg, .ans-cta, .te-go, .ev-go){
+  background:var(--pl-acc) !important; color:#fff !important; border-color:var(--pl-acc) !important;
+  box-shadow:0 6px 18px rgba(0,0,0,.12) !important; text-shadow:none !important;
+}
+:root.light :is(.btn-gold, .btn-tg, .ans-cta, .te-go, .ev-go):hover{background:var(--pl-acc2) !important;}
+</style>
+<style>
+/* DARK PALETTE (2026-11-24): same as the board (styles.css end): base #0A0C10,
+   cards #12151C, text #E8EEF6, muted #7A8BA3, up #34D399, down #F87171, gold
+   #F0B429 on call-to-action buttons only. */
+:root:not(.light){
+  --bg:#0A0C10; --bg2:#0E1117; --card:#12151C; --panel:rgba(232,238,246,.035); --panel-b:rgba(232,238,246,.09);
+  --text:#E8EEF6; --muted:#7A8BA3; --dim:#7A8BA3;
+  --gold:#F0B429; --gold2:#F6C24A; --gold-ink:#E8EEF6;
+  --green:#34D399; --red:#F87171;
+  --glow-a:transparent; --glow-b:transparent;
+}
+:root:not(.light) .grad{background-image:none !important; -webkit-text-fill-color:#E8EEF6; color:#E8EEF6;}
+:root:not(.light) :is(.btn-gold, .ans-cta, .te-go, .ev-go){background:#F0B429 !important; color:#14110A !important; border-color:#F0B429 !important; box-shadow:0 6px 18px rgba(0,0,0,.35) !important;}
+:root:not(.light) :is(.btn-gold, .ans-cta, .te-go, .ev-go):hover{background:#F6C24A !important;}
+</style>
 </head>
 <body>
 <header class="top">
@@ -1164,24 +1206,26 @@ document.addEventListener('click', function (e) {
 <section class="plans" id="plans" style="padding-top:60px">
   <div class="plans-in">
     <div class="eyebrow" style="justify-content:center">您将获得</div>
-    <h2>免费使用。<span class="grad">想要主动推送给您，就用 Pro。</span></h2>
+    <h2>看看是免费的。<span class="grad">Rotator Pro 提供了完整的概览。</span></h2>
     <p class="plans-sub">Rotator 会及时显示与您持有的币种相关的数据，让您随时掌握最新动态并自主决策。该工具不提供买入或卖出信号。</p>
     <div class="plan-cols">
       <div class="plan">
         <div class="plan-hd"><div class="ph-k">免费</div><div class="ph-v">$0</div><div class="ph-d">网站上无需注册账号</div></div>
         <ul>
-          <li>每个评分、信号和卡片</li>
-          <li>今日：资金流向、动量与强制平仓</li>
-          <li>解锁、回购和销毁</li>
-          <li>您的币种的交易所与解锁提醒</li>
-          <li>2 种持仓资产和Rotator Tool</li>
+          <li>今日：整个加密货币市场尽在一页之中</li>
+          <li>任意加密货币的价格、图表和Rotator评分，每次仅显示一种币</li>
+          <li>资金流向：主要数据及三大代币解锁情况</li>
+          <li>关注你持有的2种加密货币，当币安下架其中一种时，系统会向你发送提醒</li>
           <li>公开Telegram频道：全市场动态及每周一市场脉搏</li>
         </ul>
         <a class="btn btn-gold" href="../board.html">进入看板</a>
       </div>
       <div class="plan pro">
-        <div class="plan-hd"><div class="ph-k">Pro</div><div class="ph-d">已通过 Telegram 发送给您</div></div>
+        <div class="plan-hd"><div class="ph-k">Pro</div><div class="ph-d">包含所有内容，外加Telegram上的提醒通知</div></div>
         <ul>
+          <li><strong>每种加密货币的Rotator评分，一览无余</strong>，包括其积分的计算方式</li>
+          <li><strong>所有价格走势可能出现反转的加密货币</strong>，包括RSI、黄金交叉和死亡交叉、资金费率及未平仓合约</li>
+          <li><strong>所有代币解锁、回购和销毁</strong>，每种代币的资金流向历史及清算情况</li>
           <li><strong>个人 Telegram 简报</strong>，关于您的币种，每周一和周四</li>
           <li><strong>解锁提醒</strong>，还有3天以上</li>
           <li>一小时内<strong>推送下架、价格及交易对变更提醒</strong></li>
@@ -1233,7 +1277,7 @@ document.addEventListener('click', function (e) {
           <p class="step" data-at="0">添加您持有的资产。<strong>无需钱包、无需交易所密钥、无需账户。</strong>所有数据都保存在您的浏览器中。</p>
           <p class="step" data-at=".3">一目了然地查看您的资产配置：<strong>您的资金分别配置在哪些币种中</strong>，并显示实时价格。</p>
           <p class="step" data-at=".5">以及它的表现：<strong>您的组合在过去 7 天的价值</strong>，按小时显示。</p>
-          <p class="step" data-at=".74">提醒跟随您的币种：<strong>下架、大额解锁和转向信号</strong>，显示在看板上，Pro 用户还会在 Telegram 收到。</p>
+          <p class="step" data-at=".74">当币安下架您关注的某种加密货币时，您会收到一条免费提醒。<strong>使用 Rotator Pro，您还能收到关于大额代币解锁和趋势反转的预警。</strong></p>
         </div>
         <div class="cta-row"><a class="btn btn-gold" href="../board.html#sec-yours">添加您的币种 ›</a></div>
       </div>
@@ -1404,7 +1448,7 @@ document.addEventListener('click', function (e) {
   </div>
   <div class="cc-row cc-unlock"><div class="cc-lb">即将到来的代币解锁</div><div id="ccUnlock"></div></div>
   <div class="cc-row"><div class="cc-lb">本周信号</div><div id="ccSigns"></div></div>
-  <div class="cc-row cc-foot">每种币种在交易板上都有这样一张卡片。<strong>Pro</strong> <strong>版本提供持币提醒功能。</strong></div>
+  <div class="cc-row cc-foot">这是一个示例。<strong>使用 Rotator Pro，您可以查看每枚代币的概览，并收到关于您持有的代币的提醒。</strong></div>
 </div>
 <div class="tour-end" id="tourEnd" role="dialog" aria-modal="true" aria-labelledby="tourEndH" hidden>
   <div class="te-card">
@@ -1412,14 +1456,14 @@ document.addEventListener('click', function (e) {
     <div class="eyebrow" style="justify-content:center">导览结束</div>
     <h3 id="tourEndH">您打算如何使用Rotator？</h3>
     <div class="te-row">
-      <a class="te-opt" href="../board.html"><div class="te-k">免费</div><div class="te-v">$0</div><div class="te-d">网站上的所有评分和模块。无需注册。</div><div class="te-go">进入交易板 →</div></a>
-      <a class="te-opt pro" href="../board.html#pro"><div class="te-k">Pro</div><div class="te-d">针对您持有的币种的个性化提醒，将通过Telegram发送给您。</div><div class="te-go">获取Pro版 →</div></a>
+      <a class="te-opt" href="../board.html"><div class="te-k">免费</div><div class="te-v">$0</div><div class="te-d">今日加密货币市场行情及任意币种的Rotator评分。无需注册。</div><div class="te-go">进入交易板 →</div></a>
+      <a class="te-opt pro" href="../board.html#pro"><div class="te-k">Pro</div><div class="te-d">每种加密货币的Rotator评分和趋势信号，以及您关注的加密货币在Telegram上的提醒。</div><div class="te-go">获取Pro版 →</div></a>
     </div>
     <button type="button" class="te-again" id="tourAgain">再次观看演示</button>
   </div>
 </div>
 <script src="../js/config.js?v=20261029y"></script>
-<script src="../js/topic.js?v=20261030c"></script>
+<script src="../js/topic.js?v=20261227a"></script>
 <script src="../js/scroll-scene.js?v=4"></script>
 <script>
 (function () {
@@ -1840,9 +1884,9 @@ document.addEventListener('click', function (e) {
      upcoming unlocks showcased, oversold/overbought, long to short ratio".
      Live rows, read-only, the same tables the board reads: the 7-day line,
      the newest score, RSI and trend (coin_technicals), the futures
-     long/short ratio (binance_futures_metrics; Derivatives is Pro on the
-     board, so the tile says PRO), the next unlock (token_unlocks) and this
-     week's signs (coin_events, the board's 3-day window). The coin comes
+     long/short ratio, the next unlock (token_unlocks) and this week's
+     signs. Since 2026-12-27 from landing_free(), which opens three big
+     coins as the example. The coin comes
      from the grid's first 24 (all show on phones), preferring one with a
      sign, an unlock ahead and futures data. Tour only (TOUR_SHOW.hero),
      so scrolling by hand keeps the opening screen as short as it is. */
@@ -1853,22 +1897,21 @@ document.addEventListener('click', function (e) {
     var syms = cand.map(function (o) { return o.c.symbol.toUpperCase(); }).join(',');
     Promise.all([
       TOPIC.cache('cg_markets_with_sparkline'),
-      TOPIC.get('coin_events', { event_date: 'gte.' + since, select: 'base_asset,event_type,detail', order: 'event_date.desc', limit: '400' }),
-      TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct,unlock30d_pct', limit: '1000' }),
-      TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-        var id = r && r[0] && r[0].run_id; if (id == null) return null;
-        return TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score' });
-      }),
-      TOPIC.get('coin_technicals', { base_asset: 'in.(' + syms + ')', select: 'base_asset,rsi14_daily,cross_state' }),
-      TOPIC.get('binance_futures_metrics', { base_asset: 'in.(' + syms + ')', select: 'base_asset,long_short_ratio' })
+      TOPIC.landing(),
+      TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct,unlock30d_pct', limit: '1000' })
     ]).then(function (res) {
       var spark = {}, evs = {}, unl = {}, sc = {}, tech = {}, fut = {};
       ((res[0] && res[0].data) || []).forEach(function (c) { if (c && c.sparkline_in_7d && c.sparkline_in_7d.price) spark[c.id] = c.sparkline_in_7d.price; });
-      (res[1] || []).forEach(function (e) { (evs[e.base_asset] = evs[e.base_asset] || []).push(e); });
       (res[2] || []).forEach(function (u) { unl[u.coin_id] = u; });
-      (res[3] || []).forEach(function (r) { if (r.score != null) sc[r.coin_id] = Number(r.score); });
-      (res[4] || []).forEach(function (t) { tech[t.base_asset] = t; });
-      (res[5] || []).forEach(function (f) { if (f.long_short_ratio != null) fut[f.base_asset] = Number(f.long_short_ratio); });
+      /* Three open example coins (landing_free, 2026-12-27): the same rows
+         for every other coin are Pro. */
+      ((res[1] && res[1].cards) || []).forEach(function (r) {
+        var s = String(r.coin_sym || '').toUpperCase();
+        if (r.score != null) sc[r.coin_id] = Number(r.score);
+        if (r.rsi != null || r.cross_state) tech[s] = { rsi14_daily: r.rsi, cross_state: r.cross_state };
+        if (r.ls != null) fut[s] = Number(r.ls);
+        if (r.ev) evs[s] = Array.isArray(r.ev) ? r.ev : [r.ev];
+      });
       var now = Date.now();
       function unlock(c) {
         var u = unl[c.id], at = u && u.next_unlock_at ? Date.parse(u.next_unlock_at) : NaN;
@@ -1879,7 +1922,7 @@ document.addEventListener('click', function (e) {
       cand.forEach(function (o) {
         var c = o.c, sym = c.symbol.toUpperCase(), sp = spark[c.id]; if (!sp || sp.length < 20) return;
         var pts = ((evs[sym] || []).length ? 3 : 0) + (unlock(c) ? 2 : 0) + (fut[sym] != null ? 1 : 0) + (tech[sym] ? 1 : 0) + (sc[c.id] != null ? 1 : 0);
-        if (pts > bestPts) { best = o; bestPts = pts; }
+        if (tech[sym] && pts > bestPts) { best = o; bestPts = pts; }
       });
       if (!best) return;
       var bs = best.c.symbol.toUpperCase();
@@ -2551,9 +2594,11 @@ document.addEventListener('click', function (e) {
   }
   function liquidations() {
     var vis = $('liq-vis');
-    var since = new Date(Date.now() - 24 * 3600e3).toISOString();
-    TOPIC.get('liquidations_hourly', { hour: 'gte.' + since, or: '(long_usd.gt.5000,short_usd.gt.5000)', select: 'symbol,long_usd,short_usd', limit: '5000' }).then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) return;
+    /* The 5 biggest coins and the rest as one block; by coin is Pro (2026-12-27). */
+    TOPIC.landing().then(function (F) {
+      var L = F && F.liq, rows = L && Array.isArray(L.top) ? L.top.slice() : [];
+      if (!rows.length) return;
+      if (L.rest && Number(L.rest.long_usd) + Number(L.rest.short_usd) > 0) rows.push({ symbol: 'OTHER', long_usd: L.rest.long_usd, short_usd: L.rest.short_usd });
       var by = {};
       rows.forEach(function (r) {
         var sym = String(r.symbol || '').replace(/USDT$|USDC$/, '');
@@ -2599,7 +2644,7 @@ document.addEventListener('click', function (e) {
           b.gr.style.opacity = String(1 - col);
           b.el.classList.toggle('hl', hl && i === 0);
         });
-        tot.innerHTML = '<b>' + TOPIC.usd(total * ease(seg(p, 0.02, 0.5))) + '</b>top ' + items.length + ' 仅限Binance的币种';
+        tot.innerHTML = '<b>' + TOPIC.usd(total * ease(seg(p, 0.02, 0.5))) + '</b>' + '所有币种，仅限币安';
       }
       resize();
       S.add($('liq'), { render: render, resize: resize });
@@ -2615,12 +2660,10 @@ document.addEventListener('click', function (e) {
   function band(v) { return scoreColor(v); }
   function coinScores(C) {
     var vis = $('coins-vis');
-    TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-      var id = r && r[0] && r[0].run_id; if (id == null) return null;
-      return TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score,breakdown' });
-    }).then(function (items) {
+    TOPIC.landing().then(function (F) {
+      var items = F && F.scores;
       if (!Array.isArray(items) || !items.length) return;
-      var big = items.filter(function (it) { var c = C.byId[it.coin_id]; return c && c.image && !c.stable && c.market_cap_rank && c.market_cap_rank <= 150 && it.score != null; })
+      var big = items.filter(function (it) { var c = C.byId[it.coin_id]; return c && c.image && it.score != null; })
         .map(function (it) { return { c: C.byId[it.coin_id], v: Number(it.score), b: it.breakdown || {} }; })
         .sort(function (a, b) { return b.v - a.v; });
       if (big.length < 7) return;
@@ -3204,7 +3247,8 @@ document.addEventListener('click', function (e) {
 </script>
 <script>
 /* Check your coin (2026-10-30): one coin, answered from the board's own live
-   rows (score run, unlocks, this week's signs). Context, never a call. */
+   rows. The score comes one coin at a time (coin_free, 2026-12-27); this
+   week's signs are Pro. Context, never a call. */
 (function () {
   var form = document.getElementById('ask'); if (!form || typeof TOPIC === 'undefined') return;
   var inp = document.getElementById('ask-in'), ans = document.getElementById('ans'), data = null, bot = '';
@@ -3212,11 +3256,7 @@ document.addEventListener('click', function (e) {
     if (data) return data;
     data = Promise.all([
       TOPIC.coins(),
-      TOPIC.get('signal_run_items', { select: 'run_id', order: 'run_id.desc', limit: '1' }).then(function (r) {
-        var id = r && r[0] && r[0].run_id; return id == null ? null : TOPIC.get('signal_run_items', { run_id: 'eq.' + id, select: 'coin_id,score' });
-      }),
       TOPIC.get('token_unlocks', { select: 'coin_id,next_unlock_at,next_unlock_pct', limit: '1000' }),
-      TOPIC.get('coin_events', { event_date: 'gte.' + TOPIC.isoDay(-7), select: 'base_asset,event_type,event_date', order: 'event_date.desc', limit: '600' }),
       TOPIC.cache('telegram_bot_info'),
       TOPIC.cache('etf_flows_summary'),
       TOPIC.cache('chain_flows_summary'),
@@ -3225,29 +3265,24 @@ document.addEventListener('click', function (e) {
       TOPIC.get('binance_symbol_tags', { tags: 'cs.{Monitoring}', select: 'base_asset', limit: '500' }).catch(function () { return null; }),
       TOPIC.get('binance_delisted_symbols', { status: 'eq.DELIST_ANNOUNCED', select: 'base_asset', limit: '500' }).catch(function () { return null; })
     ]).then(function (r) {
-      bot = r[4] && r[4].data && r[4].data.username || '';
+      bot = r[2] && r[2].data && r[2].data.username || '';
       /* Step 3 (2026-11-03): money that moved for this coin. ETF flows exist
          for BTC and ETH only; a chain's stablecoins count for that chain's own
          coin (the summary names it in `sym`). Other coins get no money line. */
-      var etf = r[5] && r[5].data || {}, chains = {};
-      ((r[6] && r[6].data && r[6].data.chains) || []).forEach(function (x) { if (x && x.sym) chains[String(x.sym).toUpperCase()] = x; });
-      var sc = {}, all = [], unl = {}, ev = {};
-      (r[1] || []).forEach(function (x) { if (x.score != null) { sc[x.coin_id] = Number(x.score); all.push(Number(x.score)); } });
-      (r[2] || []).forEach(function (u) { unl[u.coin_id] = u; });
-      (r[3] || []).forEach(function (e) { if (!ev[e.base_asset]) ev[e.base_asset] = e; });
+      var etf = r[3] && r[3].data || {}, chains = {};
+      ((r[4] && r[4].data && r[4].data.chains) || []).forEach(function (x) { if (x && x.sym) chains[String(x.sym).toUpperCase()] = x; });
+      var unl = {};
+      (r[1] || []).forEach(function (u) { unl[u.coin_id] = u; });
       var dl = document.getElementById('ask-list');
-      if (dl) dl.innerHTML = r[0].list.filter(function (c) { return sc[c.id] != null; }).slice(0, 200)
+      if (dl) dl.innerHTML = r[0].list.filter(function (c) { return c && c.id && c.symbol; }).slice(0, 200)
         .map(function (c) { return '<option value="' + TOPIC.esc(c.symbol.toUpperCase()) + '">' + TOPIC.esc(c.name) + '</option>'; }).join('');
       var mon = {}, dls = {};
-      (r[7] || []).forEach(function (x) { mon[String(x.base_asset).toUpperCase()] = 1; });
-      (r[8] || []).forEach(function (x) { dls[String(x.base_asset).toUpperCase()] = 1; });
-      return { coins: r[0], sc: sc, all: all, unl: unl, ev: ev, etf: etf, chains: chains, mon: mon, dls: dls, binOk: !!(r[7] && r[8]) };
+      (r[5] || []).forEach(function (x) { mon[String(x.base_asset).toUpperCase()] = 1; });
+      (r[6] || []).forEach(function (x) { dls[String(x.base_asset).toUpperCase()] = 1; });
+      return { coins: r[0], unl: unl, etf: etf, chains: chains, mon: mon, dls: dls, binOk: !!(r[5] && r[6]) };
     });
     return data;
   }
-  var SIGN = { golden_cross: '黄金交叉，其快线均线已上穿慢线均线', death_cross: '死亡交叉，其短期均线跌破了长期均线',
-    rsi_overbought: '行情火热，RSI 超过 80', rsi_oversold: '遭遇重挫，RSI跌破30', rsi_reclaim: 'RSI 反弹至 30 以上',
-    futures_long_crowded: '期货多头头寸不断累积', futures_short_crowded: '期货空头头寸不断累积' };
   /* The card fills the screen below its own top and scrolls inside. */
   function fitAns() {
     if (ans.hidden) return;
@@ -3262,7 +3297,10 @@ document.addEventListener('click', function (e) {
     fitAns();
     load().then(function (d) {
       var c = d.coins.bySym[q] || d.coins.byId[q.toLowerCase()];
-      var s = c ? d.sc[c.id] : null;
+      return (c ? TOPIC.rpc('coin_free', { p_coin: c.id }) : Promise.resolve(null)).then(function (f) { return [d, c, f]; });
+    }).then(function (x) {
+      var d = x[0], c = x[1], s = x[2] && x[2].score != null ? Number(x[2].score) : null;
+      if (inp.value !== q) return;   /* another coin was asked meanwhile */
       if (!c || s == null) {
         /* Whole phrases with the value after a colon: translate.js translates
            each script string alone, so no sentence is split around a value. */
@@ -3271,8 +3309,7 @@ document.addEventListener('click', function (e) {
         return;
       }
       TOPIC.count('coin_check');
-      var sym = c.symbol.toUpperCase(), below = d.all.filter(function (v) { return v < s; }).length;
-      var pctl = Math.round(below / Math.max(1, d.all.length - 1) * 100);
+      var sym = c.symbol.toUpperCase(), pctl = Math.round(Number(x[2].pct) || 0);
       var col = typeof scoreColor === 'function' ? scoreColor(s) : 'var(--gold)';
       var p7 = c.price_change_percentage_7d_in_currency;
       var lines = [pctl >= 99 ? '<strong>' + '当前表现最强的币种。' + '</strong>'
@@ -3287,8 +3324,6 @@ document.addEventListener('click', function (e) {
       if (d.binOk) lines.push(d.dls[sym] ? '⚠️ <strong>' + 'Binance已宣布将下架该币种。' + '</strong> <a href="/binance-delisting.html">' + '查看日期' + '</a>'
         : d.mon[sym] ? '⚠️ ' + 'Binance监控标签：Binance将该币种列为高风险币种。' + ' <a href="/binance-delisting.html">' + '含义' + '</a>'
         : 'Binance：未列入“监控标签”名单，也未宣布下架。');
-      var e = d.ev[sym];
-      if (e && SIGN[e.event_type]) lines.push('本周内容：' + ' ' + SIGN[e.event_type] + ' (' + TOPIC.day(e.event_date) + ')');
       var money = 0, ef = d.etf[sym], ch = d.chains[sym];
       if (ef && ef.sum5 != null) {
         money++;
@@ -3311,11 +3346,11 @@ document.addEventListener('click', function (e) {
         + '<details class="ans-why"><summary>' + 'ⓘ 这些数字的含义' + '</summary><p>'
         + 'Rotator评分是对该币种的综合评估：涵盖其7至30天的价格走势、相对于比特币、黄金及整个市场的表现，以及其解锁情况。评分范围为-50至100。' + ' '
         + '该百分比是将该评分与Rotator追踪的每种币种进行比较得出的。' + ' '
-        + '在仪表盘中，您还可以看到各个独立的指标，例如相对强度，因此这些数值与综合评分不同。'
+        + '使用 Rotator Pro 时，您还可以单独查看评分中的各个部分，例如相对强度。这就是为什么这些数值与总分不同。'
         + '</p></details>'
         /* Step 2 (2026-11-03, Daniel: "a small glimpse into past 3 huge unlocks
            that happened in last month and their chart"): opens on a tap, so
-           nothing loads until asked (view unlocks_recent_top + 3 coins' candles). */
+           nothing loads until asked (unlocks_recent_free() + 3 coins' candles). */
         + '<details class="unx" id="unx"><summary>' + '🔓 上个月三大代币解锁事件之后发生了什么' + '</summary><div id="unx-body"></div></details>'
         /* Step 1 of the coin brief (Daniel, 2026-11-03: "we don't sell signals,
            we sell timely alerts"): the alerts Pro would send for THIS coin,
@@ -3345,7 +3380,7 @@ document.addEventListener('click', function (e) {
         + '<div class="cmp"><div class="ask-l">' + '与您持有的另一枚币种进行对比' + '</div>'
         + '<div class="ask-row"><input id="cmp-in" list="ask-list" maxlength="12" aria-label="Second coin" placeholder="' + '第二种币种：ETH、BNB……' + '">'
         + '<button class="btn btn-ghost" type="button" id="cmp-go">' + '比较' + '</button></div><div id="cmp-out"></div></div>'
-        + '<div class="ans-cta"><a class="btn btn-ghost" href="' + TOPIC.boardLink(sym, '/') + '">完整分析</a></div>'
+        + '<div class="ans-cta"><a class="btn btn-ghost" href="' + TOPIC.boardLink(sym, '/') + '">在应用中打开</a></div>'
         + '<div class="ans-note">呈现当前行情，非预测。免费使用，无需注册。</div>';
       var ux = document.getElementById('unx');
       ux.addEventListener('toggle', function () { if (ux.open) pastUnlocks(d); }, { once: true });
@@ -3369,7 +3404,7 @@ document.addEventListener('click', function (e) {
     var body = document.getElementById('unx-body'); if (!body) return;
     TOPIC.count('unlock_glimpse');
     body.innerHTML = '<div class="ans-note">' + '正在加载最新数据……' + '</div>';
-    TOPIC.get('unlocks_recent_top', { select: 'coin_id,next_unlock_at,next_unlock_pct' }).then(function (rows) {
+    TOPIC.rpc('unlocks_recent_free').then(function (rows) {
       var list = (rows || []).map(function (r) { var c = d.coins.byId[r.coin_id]; return c ? { c: c, sym: c.symbol.toUpperCase(), at: r.next_unlock_at, pct: Number(r.next_unlock_pct) } : null; }).filter(Boolean);
       if (!list.length) { body.innerHTML = '<div class="ans-note">' + '过去30天内没有大规模解锁。' + '</div>'; return null; }
       var from = new Date(Math.min.apply(null, list.map(function (x) { return Date.parse(x.at); })) - 8 * 86400000).toISOString();

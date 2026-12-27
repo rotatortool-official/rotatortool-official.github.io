@@ -14,7 +14,7 @@
   site can place with an <iframe>. Asked for by the CRYPTO GEMIDZIJA
   channel ("the indices visible to all our members"). Reads the same
   public rows the site reads (market_cache world_data and network_data,
-  documented at api.html#today) with the public key; no other script,
+  open to everyone) with the public key; no other script,
   no cookies, no tracking.
 
   URL options:
@@ -23,7 +23,7 @@
     ?period=7 | 30 | 365   default 30
 
   The parent page can size the frame to its content by listening for
-  { rotatorEmbedHeight: <px> } messages (snippet in api.html#today).
+  { rotatorEmbedHeight: <px> } messages.
 
   Titles and one-line descriptions are the site's own wording, EN from
   renderBriefing() in js/data-loaders.js and MK from js/i18n-mk-dict.js,
@@ -100,7 +100,7 @@ a{color:var(--link);}
   'use strict';
   var URL_ = 'https://wyvwycatgexpbugzkdfw.supabase.co/rest/v1/market_cache';
   /* The public anon key: the same one the site ships to every browser
-     and api.html prints. Read-only by row level security. */
+     Read-only by row level security. */
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind5dnd5Y2F0Z2V4cGJ1Z3prZGZ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0ODcwNTAsImV4cCI6MjA5MTA2MzA1MH0.msUPOUjd1iZwuG6SxFlhr-0xYPt6fqTUy5iOYnf8Z20';
 
   var q = {};
