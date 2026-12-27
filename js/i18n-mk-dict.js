@@ -2140,6 +2140,7 @@ Object.assign(MK_TEXT, {
   'calls graded, of about 1,000 by March 2027': 'оценети повици, од околу 1.000 до март 2027',
   'beat the average coin': 'ја победија просечната монета',
   'waiting for their 30 days': 'ги чекаат своите 30 дена',
+  'days until a new call appears here, with its result': 'дена додека овде не се појави нов повик со неговиот резултат',
   'could not be graded (no Binance price history)': 'не можеа да се оценат (нема историја на цени на Binance)',
   'Early numbers, not a result.': 'Рани бројки, не резултат.',
   'The average coin is the middle one of all Binance coins on the same 30 days, so half of all coins beat it by definition. Each call and its grade is listed in part 2, with a CSV.':

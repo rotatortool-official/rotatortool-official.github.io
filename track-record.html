@@ -546,7 +546,7 @@ a:focus-visible,button:focus-visible{outline-color:var(--acc);}
       <div class="yt-cells">
         <div class="yt-cell"><b id="yt-n">—</b><span>calls graded, of about 1,000 by March 2027</span></div>
         <div class="yt-cell"><b id="yt-c">—</b><span>beat the average coin</span></div>
-        <div class="yt-cell"><b id="yt-p">—</b><span>waiting for their 30 days</span></div>
+        <div class="yt-cell"><b id="yt-p">—</b><span id="yt-p-l">waiting for their 30 days</span></div>
         <div class="yt-cell"><b id="yt-u">—</b><span>could not be graded (no Binance price history)</span></div>
       </div>
       <div class="yt-foot"><strong>Early numbers, not a result.</strong> The average coin is the middle one of all Binance coins on the same 30 days, so half of all coins beat it by definition. Each call and its grade is listed in part 2, with a CSV. <a href="#part-current" style="color:var(--gold-ink)">See every call ↓</a></div>
@@ -1897,7 +1897,10 @@ a:focus-visible,button:focus-visible{outline-color:var(--acc);}
     put('yt-engine', 'engine ' + ENGINE_LABEL);
     put('yt-n', stats.total.toLocaleString('en-US'));
     put('yt-c', stats.correct.toLocaleString('en-US'));
-    put('yt-p', (stats.pending || 0).toLocaleString('en-US'));
+    /* Since the Pro gates (2026-12-27) the database shows this page a call only
+       once it is 30 days old, so "0 waiting" would be untrue: say the rule. */
+    if (stats.pending) put('yt-p', stats.pending.toLocaleString('en-US'));
+    else { put('yt-p', String(CONFIRM_DAYS_MIN)); put('yt-p-l', 'days until a new call appears here, with its result'); }
     put('yt-u', (stats.fallbackCovered || 0).toLocaleString('en-US'));
     put('yt-span', stats.first ? 'Calls made ' + dayLabel(stats.first) + (stats.last !== stats.first ? ' – ' + dayLabel(stats.last) : '') + ' 2026, graded 30 days later' : 'No call is 30 days old yet');
     put('yt-pct', stats.accuracy == null ? '—' : stats.accuracy + '%');
